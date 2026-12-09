@@ -5,6 +5,7 @@ import {
 	isTouchpointTitle,
 	type CalendarEvent
 } from '$lib/calendar';
+import { MANUAL_CALENDAR_ICS } from './manual-calendar';
 
 type IcalTime = InstanceType<typeof ICAL.Time>;
 type IcalEvent = InstanceType<typeof ICAL.Event>;
@@ -147,6 +148,21 @@ export function parseCalendar(icsData: string, rangeStart: Date, rangeEnd: Date)
 	return events.sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
 }
 
+function parseManualEvents(
+	rangeStart: Date,
+	rangeEnd: Date
+): { uid: string; event: CalendarEvent }[] {
+	try {
+		return parseCalendar(MANUAL_CALENDAR_ICS, rangeStart, rangeEnd).map((event) => ({
+			uid: event.id.slice(0, event.id.lastIndexOf('-')),
+			event
+		}));
+	} catch (error) {
+		console.error('Failed to parse manual calendar events', error);
+		return [];
+	}
+}
+
 export async function getCalendarEvents(
 	fetcher: typeof fetch = fetch,
 	forceRefresh = false
@@ -168,7 +184,17 @@ export async function getCalendarEvents(
 		const now = Date.now();
 		const rangeStart = new Date(now - PAST_WINDOW_DAYS * 24 * 60 * 60 * 1000);
 		const rangeEnd = new Date(now + FUTURE_WINDOW_DAYS * 24 * 60 * 60 * 1000);
-		cache = { events: parseCalendar(icsData, rangeStart, rangeEnd), fetchedAt: now };
+		const feedEvents = parseCalendar(icsData, rangeStart, rangeEnd);
+		const feedUids = new Set(
+			[...icsData.matchAll(/^UID:(.+)$/gm)].map((match) => match[1].trim())
+		);
+		const manualEvents = parseManualEvents(rangeStart, rangeEnd).filter(
+			({ uid }) => !feedUids.has(uid)
+		);
+		const events = [...feedEvents, ...manualEvents.map(({ event }) => event)].sort(
+			(a, b) => new Date(a.start).getTime() - new Date(b.start).getTime()
+		);
+		cache = { events, fetchedAt: now };
 		return { ...cache, stale: false };
 	} catch (error) {
 		if (cache) return { ...cache, stale: true };
