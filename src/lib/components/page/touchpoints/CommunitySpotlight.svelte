@@ -12,6 +12,7 @@
 	const SETS_PER_HALF = 2;
 
 	let eventLinks = $state<Record<string, string>>({});
+	let failedImages = $state<Record<string, boolean>>({});
 
 	onMount(async () => {
 		try {
@@ -57,7 +58,7 @@
 {#snippet cards(clone: boolean)}
 	{#each speakers as speaker (speaker.name + speaker.date)}
 		<li class="spotlight__card">
-			{#if speaker.image}
+			{#if speaker.image && !failedImages[speaker.image]}
 				<img
 					class="spotlight__photo"
 					src={speaker.image}
@@ -65,6 +66,7 @@
 					width="96"
 					height="96"
 					referrerpolicy="no-referrer"
+					onerror={() => (failedImages[speaker.image!] = true)}
 				/>
 			{:else}
 				<span class="spotlight__photo spotlight__photo--initials" aria-hidden="true">
