@@ -1,6 +1,6 @@
 <script lang="ts">
 	import CtaButton from '$lib/components/ui/primitives/CtaButton.svelte';
-	import { SHOW_AND_TELL_DISCUSSION_URL } from '$lib/community';
+	import { GOVERNANCE_DISCUSSIONS_URL } from '$lib/community';
 
 	const FORM_NAME = 'touchpoint-session';
 	const CODE_OF_CONDUCT_URL =
@@ -69,12 +69,7 @@
 			<h2>Thank you for your submission!</h2>
 			<p>
 				Community organizers will review your proposal and contact you by email to find a date. In
-				the meantime, you can join the conversation on <a
-					href={SHOW_AND_TELL_DISCUSSION_URL}
-					target="_blank"
-					rel="noopener noreferrer">GitHub Discussions ↗</a
-				>
-				or check the <a href="/calendar">community calendar</a>.
+				the meantime, you can check the <a href="/calendar">community calendar</a>.
 			</p>
 			<button type="button" class="submit__again" onclick={() => (status = 'idle')}
 				>Submit another session</button
@@ -269,7 +264,7 @@
 			{#if status === 'error'}
 				<p class="submit__result submit__result--error" role="alert">
 					We couldn't send your submission. Please try again, or share your idea in
-					<a href={SHOW_AND_TELL_DISCUSSION_URL} target="_blank" rel="noopener noreferrer"
+					<a href={GOVERNANCE_DISCUSSIONS_URL} target="_blank" rel="noopener noreferrer"
 						>GitHub Discussions ↗</a
 					>.
 				</p>

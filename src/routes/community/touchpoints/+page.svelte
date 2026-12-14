@@ -1,11 +1,12 @@
 <script lang="ts">
 	import CommunitySpotlight from '$lib/components/page/touchpoints/CommunitySpotlight.svelte';
 	import NextTouchpoint from '$lib/components/page/touchpoints/NextTouchpoint.svelte';
+	import TouchpointHosts from '$lib/components/page/touchpoints/TouchpointHosts.svelte';
 	import CtaButton from '$lib/components/ui/primitives/CtaButton.svelte';
 	import {
 		DISCORD_URL,
 		LFX_SIGNUP_URL,
-		SHOW_AND_TELL_DISCUSSION_URL,
+		TOUCHPOINT_SUBMISSION_GUIDELINES_URL,
 		TOUCHPOINTS_AGENDAS_URL
 	} from '$lib/community';
 
@@ -128,11 +129,11 @@
 				<CtaButton href="/community/touchpoints/submit">Submit a session</CtaButton>
 				<a
 					class="touchpoints__secondary"
-					href={SHOW_AND_TELL_DISCUSSION_URL}
+					href={TOUCHPOINT_SUBMISSION_GUIDELINES_URL}
 					target="_blank"
 					rel="noopener noreferrer"
 				>
-					Join the discussion ↗
+					Read the submission guidelines ↗
 				</a>
 			</div>
 		</div>
@@ -149,6 +150,7 @@
 				rel="noopener noreferrer">Discord ↗</a
 			>.
 		</p>
+		<TouchpointHosts />
 	</section>
 </div>
 
