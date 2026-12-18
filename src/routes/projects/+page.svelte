@@ -13,9 +13,6 @@
 		learnMoreUrl: string;
 	}
 	
-	function handleJoinClick() {
-		goto('/join-us');
-	}
 
 	const projects: Project[] = [
 		{
@@ -76,7 +73,7 @@
 	<section>
 		<h1>Projects</h1>
 		<p>
-			<strong>Projects are the output of the Developer Relations Foundation working group initiatives to source and innovate on best practices.</strong> These open-source initiatives gather knowledge, open-data, and other resources that advance the effectiveness of Developer Relations activities and tactics.
+			<strong>These projects were created by the working groups of the Foundation's first phase</strong> to source and innovate on best practices. They gather knowledge, open data, and other resources that advance the effectiveness of Developer Relations activities and tactics. Their work remains open on GitHub, and anyone can pick it up again. See <a href="/about/working-groups">how we work</a>.
 		</p>
 
 		<h2>Explore projects</h2>
@@ -172,24 +169,38 @@
 			{/each}
 		</div>
 
-		<h2>Contributing to projects</h2>
-
+		<h2>Pick up a project</h2>
 		<p>
-			The value of open-source projects comes from the collaborative ideation that happens when gathering professionals of varied backgrounds and experiences with common goals.
+			Want to continue the work on one of these projects? Two ways to start:
 		</p>
-
+		<ul class="pickup-list">
+			<li>
+				<strong>Bring it to a Community Touchpoint.</strong>
+				<a href="/community/touchpoints/submit">Submit a session</a> to share your ideas and find others who want to work on it with you.
+			</li>
+			<li>
+				<strong>Start the conversation on GitHub.</strong> Open an issue in the project's repository, or comment on existing ones, so others can see there is interest.
+			</li>
+		</ul>
 		<p>
-			To propose new projects or give feedback, attend a working group call, and start the conversation.
+			Topics that gain momentum can grow into interest groups and, over time, working groups.
 		</p>
-
-		<CtaButton onclick={handleJoinClick}>Join us</CtaButton>
-
+		<CtaButton href="/about/working-groups">See how we work</CtaButton>
 	</section>
 </div>
 
 <style>
 	.container {
 		margin-bottom: var(--space-l);
+	}
+
+	.pickup-list {
+		padding-left: var(--space-m);
+		margin-bottom: var(--space-s);
+	}
+
+	.pickup-list li {
+		margin-bottom: var(--space-2xs);
 	}
 
 	p {

@@ -24,12 +24,6 @@
 	<p>
 		Definitions on this page are a synthesis of the collective knowledge and experiences of the Developer Relations community.
 	</p>
-  
-    <div class="contribute-button-container">
-      <a href="/join-us" class="contribute-button">
-        Contribute to or endorse these definitions →
-      </a>
-    </div>
   </section>
 </div>
 
@@ -38,27 +32,8 @@
     margin-bottom: var(--space-l);
   }
 
-  .contribute-button-container {
-    margin-top: var(--space-m);
-    text-align: center;
-  }
 
-  .contribute-button {
-    display: inline-block;
-    background-color: var(--color-background-secondary-1);
-    color: var(--color-link);
-    padding: var(--space-xs) var(--space-m);
-    border-radius: var(--radius-pill);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.2s ease;
-    border: 1px solid var(--color-link);
-  }
 
-  .contribute-button:hover {
-    background-color: var(--color-link);
-    color: var(--color-background);
-  }
 
   p {
 	font-size: var(--step-0);
