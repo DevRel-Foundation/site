@@ -7,6 +7,7 @@
   import '../reset.css';
   import '../app.css';
   import Nav from '$lib/components/nav/Nav.svelte';
+  import LFBanner from '$lib/components/nav/LFBanner.svelte';
   import Footer from '$lib/components/nav/Footer.svelte';
   import { MotifDotGrid, MotifOverlappingCircles } from '$lib/components/ui/atoms/motifs';
   import CookieConsent from '$lib/ui/CookieConsent.svelte';
@@ -125,6 +126,7 @@
       <MotifDotGrid variant="header" />
     {/if}
 
+    <LFBanner />
     <Nav />
 
     <main class="main">
