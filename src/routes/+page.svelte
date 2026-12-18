@@ -1,23 +1,17 @@
 <script lang="ts">
-	import { page } from '$app/state';
 	import { browser } from '$app/environment';
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import { identifyWithConsent, trackWithConsent } from '$lib/utils/consent';
-	import NetworkIcon from 'iconoir/icons/regular/network-right.svg';
-	import PlantIcon from 'iconoir/icons/regular/watering-soil.svg';
-	import TreeIcon from 'iconoir/icons/regular/tree.svg';
-	import HeroLogo from '$lib/components/ui/atoms/HeroLogo.svelte';
 	import TouchpointsBand from '$lib/components/page/touchpoints/TouchpointsBand.svelte';
 	import CommunityFaces from '$lib/components/page/community/CommunityFaces.svelte';
-	import BlogCard from '$lib/components/ui/molecules/blog/BlogCard.svelte';
-	import type { PageData } from './$types';
 	import {
 		DISCORD_URL,
-		GITHUB_ORG_URL,
 		GOVERNANCE_DISCUSSIONS_URL,
 		LINKEDIN_URL,
 		YOUTUBE_URL
 	} from '$lib/community';
+	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 
@@ -31,6 +25,14 @@
 			heroTextVisible = true;
 		});
 	});
+
+	function formatDate(value: string): string {
+		return new Date(value).toLocaleDateString('en-US', {
+			year: 'numeric',
+			month: 'long',
+			day: 'numeric'
+		});
+	}
 
 	async function handleNewsletterSubmit(event: SubmitEvent) {
 		event.preventDefault();
@@ -78,30 +80,6 @@
 		const subscribeUrl = `https://lists.dev-rel.org/g/community/join?email=${encodedEmail}`;
 		window.open(subscribeUrl, '_blank', 'noopener,noreferrer');
 	}
-
-	const contributionPaths = [
-		{
-			title: 'Show-and-tell sessions',
-			text: 'Practitioners demo the workflows, tools, and experiments they use in their DevRel work. Every session is recorded.',
-			href: YOUTUBE_URL,
-			label: 'Watch on YouTube ↗',
-			external: true
-		},
-		{
-			title: 'Open discussions',
-			text: 'Topics that start at a Touchpoint continue on GitHub, where anyone can propose ideas, review drafts, and shape next steps.',
-			href: GOVERNANCE_DISCUSSIONS_URL,
-			label: 'Join the discussions ↗',
-			external: true
-		},
-		{
-			title: 'Open resources',
-			text: 'Research, guides, and open data that the community builds and maintains together on GitHub.',
-			href: GITHUB_ORG_URL,
-			label: 'Explore on GitHub ↗',
-			external: true
-		}
-	];
 </script>
 
 <svelte:head>
@@ -152,103 +130,71 @@
 
 <div class="homepage">
 	<section class="layout-section hero">
-		<div class="hero-title-area">
-			<div class="hero-title" class:is-visible={heroTextVisible}>
-				<h1>
-					<span class="devrel">DEVREL</span>
-					<span class="foundation">Foundation</span>
-				</h1>
-				<p class="subtitle">
-					Fostering growth, community, and best practices in Developer Relations.
-				</p>
-				<div class="hero-actions">
-					<a class="hero-primary" href="/community/touchpoints">Join a Community Touchpoint</a>
-					<a class="hero-secondary" href={digestHref}>Read the Community Digest</a>
-				</div>
+		<div class="hero-text" class:is-visible={heroTextVisible}>
+			<h1>
+				<span class="devrel">DEVREL</span>
+				<span class="foundation">Foundation</span>
+			</h1>
+			<p class="subtitle">
+				A community of practitioners on a mission to elevate the professional practice of developer
+				relations and increase awareness of it as a driver of business value.
+			</p>
+			<div class="hero-actions">
+				<a class="btn-primary" href="/community/touchpoints">Join a Community Touchpoint</a>
+				<a class="btn-secondary" href="/join">Get involved</a>
 			</div>
-			<div class="hero-logo-wrap" aria-label="DevRel Foundation Logo" role="img">
-				<HeroLogo />
-			</div>
-		</div>
-	</section>
-
-	<section class="layout-section u-grid u-grid-3 content-boxes">
-		<div class="content-box">
-			<img src={PlantIcon} alt="" />
-			<h3 class="content-box-heading">Our mission</h3>
-			<p>
-				To elevate the professional practice of developer relations and increase awareness of it as a driver of business value.
+			<p class="hero-links">
+				<a href="/about/mission">Our mission →</a>
+				<a href="/about/working-groups">How we work →</a>
 			</p>
-			<a class="content-button" href="/about/mission">Learn</a>
 		</div>
-
-		<div class="content-box">
-			<img src={TreeIcon} alt="" />
-			<h3 class="content-box-heading">How we work</h3>
-			<p>
-				Conversations start at our Community Touchpoints. Topics that gain momentum grow into interest groups and, over time, working groups.
-			</p>
-			<a class="content-button" href="/about/working-groups">See how</a>
-		</div>
-
-		<div class="content-box">
-			<img src={NetworkIcon} alt="" />
-			<h3 class="content-box-heading">Join us</h3>
-			<p>
-				Partner with us on <a href="https://discord.gg/G7CSTKZcuT">Discord</a> and <a href="https://github.com/DevRel-Foundation">GitHub</a> to share your voice and collaborate with peers.
-			</p>
-			<a class="content-button" href="/join">Get involved</a>
+		<div class="hero-faces">
+			<CommunityFaces variant="hero" />
 		</div>
 	</section>
 
 	<TouchpointsBand />
 
-	{#if data.latestPosts.length}
-		<section class="layout-section home-section" aria-labelledby="latest-heading">
-			<div class="home-section__header">
-				<div>
-					<p class="home-section__eyebrow">From the blog</p>
-					<h2 id="latest-heading">Latest updates</h2>
-				</div>
-				<a class="home-section__more" href="/blog">All posts →</a>
+	<section class="layout-section latest" aria-labelledby="latest-heading">
+		<div class="latest__header">
+			<div>
+				<p class="eyebrow">From the blog</p>
+				<h2 id="latest-heading">What's happening in the community</h2>
 			</div>
-			<div class="u-grid u-grid-3 latest-grid">
-				{#each data.latestPosts as post (post.slug)}
-					<BlogCard {post} href="/blog/{post.slug}" />
+			<a class="latest__more" href="/blog">All posts →</a>
+		</div>
+
+		<div class="latest__grid">
+			{#if data.latestDigest}
+				<a class="digest" href={digestHref}>
+					{#if data.latestDigest.image}
+						<img src={data.latestDigest.image} alt="" loading="lazy" />
+					{/if}
+					<div class="digest__body">
+						<p class="digest__tag">Community Digest</p>
+						<h3>{data.latestDigest.title}</h3>
+						<p>{data.latestDigest.excerpt}</p>
+					</div>
+				</a>
+			{/if}
+
+			<ul class="post-list">
+				{#each data.otherPosts as post (post.slug)}
+					<li>
+						<a href="/blog/{post.slug}">
+							<time datetime={post.date}>{formatDate(post.date)}</time>
+							<span>{post.title}</span>
+						</a>
+					</li>
 				{/each}
-			</div>
-		</section>
-	{/if}
-
-	<section class="layout-section home-section" aria-labelledby="contributing-heading">
-		<p class="home-section__eyebrow">Community in action</p>
-		<h2 id="contributing-heading">What the community is working on</h2>
-		<p class="home-section__lead">
-			Every contribution moves the mission forward, from a five-minute demo to a long-running open resource.
-		</p>
-		<ul class="u-grid u-grid-3 contribution-grid">
-			{#each contributionPaths as path (path.title)}
-				<li class="contribution-card">
-					<h3>{path.title}</h3>
-					<p>{path.text}</p>
-					<a
-						href={path.href}
-						target={path.external ? '_blank' : undefined}
-						rel={path.external ? 'noopener noreferrer' : undefined}>{path.label}</a
-					>
-				</li>
-			{/each}
-		</ul>
+			</ul>
+		</div>
 	</section>
-
-	<div class="layout-section">
-		<CommunityFaces />
-	</div>
 
 	<section class="layout-section loop-band" aria-labelledby="loop-heading">
 		<div class="loop-band__inner">
 			<div class="loop-band__text">
-				<p class="home-section__eyebrow">Stay in the loop</p>
+				<p class="eyebrow">Stay in the loop</p>
 				<h2 id="loop-heading">Never miss a Touchpoint</h2>
 				<p>
 					Join the mailing list for session invitations and announcements. Every month, the
@@ -292,15 +238,94 @@
 </div>
 
 <style>
+	.homepage {
+		position: relative;
+		box-sizing: border-box;
+	}
+
+	.homepage::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 100vw;
+		height: 100%;
+		background-image: radial-gradient(circle, var(--pattern-color) 0.8px, transparent 0.8px);
+		background-size: var(--space-m) var(--space-m);
+		z-index: -1;
+	}
+
+	/* Hero */
+	.hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-xl);
+		align-items: center;
+		padding-block: var(--space-l);
+		margin-bottom: var(--space-2xl);
+	}
+
+	.hero-text {
+		--hero-text-duration: 0.65s;
+	}
+
+	.hero-text > * {
+		opacity: 0;
+		transform: translateY(0.4rem);
+		transition:
+			opacity var(--hero-text-duration) ease-out,
+			transform var(--hero-text-duration) ease-out;
+	}
+
+	.hero-text.is-visible > * {
+		opacity: 1;
+		transform: translateY(0);
+	}
+
+	.hero-text.is-visible > :nth-child(2) {
+		transition-delay: 0.15s;
+	}
+
+	.hero-text.is-visible > :nth-child(n + 3) {
+		transition-delay: 0.3s;
+	}
+
+	.hero h1 {
+		display: flex;
+		flex-direction: column;
+		margin: 0 0 var(--space-m);
+		font-size: var(--step-4);
+		color: var(--color-text);
+	}
+
+	.devrel,
+	.foundation {
+		line-height: 1;
+	}
+
+	.foundation {
+		font-weight: 200;
+	}
+
+	.subtitle {
+		margin: 0;
+		max-width: 34rem;
+		font-size: var(--step-1);
+		font-weight: 300;
+		line-height: 1.45;
+		color: var(--color-text);
+	}
+
 	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-s);
-		margin-top: var(--space-m);
+		margin-top: var(--space-l);
 	}
 
-	.hero-primary,
-	.hero-secondary {
+	.btn-primary,
+	.btn-secondary {
 		padding: var(--space-xs) var(--space-l);
 		border-radius: var(--radius-pill);
 		font-weight: 600;
@@ -308,34 +333,36 @@
 		text-decoration: none;
 	}
 
-	.hero-primary {
+	.btn-primary {
 		background: var(--color-button-background);
 		color: var(--color-button-text);
 	}
 
-	.hero-secondary {
+	.btn-secondary {
 		border: 1px solid var(--color-link);
 		color: var(--color-link);
 	}
 
-	a.content-button {
-		display: inline-block;
+	.hero-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-m);
+		margin: var(--space-m) 0 0;
+		font-size: var(--step--1);
+	}
+
+	.hero-links a {
+		color: var(--color-link);
+		font-weight: 600;
 		text-decoration: none;
 	}
 
-	.home-section {
-		margin-bottom: var(--space-2xl);
+	.hero-links a:hover {
+		text-decoration: underline;
 	}
 
-	.home-section__header {
-		display: flex;
-		justify-content: space-between;
-		align-items: flex-end;
-		gap: var(--space-s);
-		margin-bottom: var(--space-m);
-	}
-
-	.home-section__eyebrow {
+	/* Shared headings */
+	.eyebrow {
 		margin: 0;
 		font-size: var(--step--1);
 		font-weight: 700;
@@ -344,63 +371,130 @@
 		color: var(--color-link);
 	}
 
-	.home-section h2 {
+	.latest h2,
+	.loop-band h2 {
 		margin: var(--space-2xs) 0 var(--space-s);
 		font-size: var(--step-3);
 		color: var(--color-text);
 	}
 
-	.home-section__header h2 {
+	/* Latest from the blog */
+	.latest {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.latest__header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: var(--space-s);
+		margin-bottom: var(--space-m);
+	}
+
+	.latest__header h2 {
 		margin-bottom: 0;
 	}
 
-	.home-section__lead {
-		margin: 0 0 var(--space-m);
-		font-size: var(--step-0);
-		color: var(--color-text);
-	}
-
-	.home-section__more {
+	.latest__more {
 		color: var(--color-link);
 		font-weight: 600;
 		white-space: nowrap;
 	}
 
-	.latest-grid,
-	.contribution-grid {
+	.latest__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 		gap: var(--space-l);
+		align-items: start;
 	}
 
-	.contribution-grid {
-		list-style: none;
-		padding: 0;
+	.digest {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		overflow: hidden;
+		border-radius: var(--radius-l);
+		border: var(--border-thickness) solid var(--color-background-secondary-2);
+		background: var(--color-background-secondary-1);
+		color: var(--color-text);
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+	}
+
+	.digest:hover,
+	.digest:focus-visible {
+		border-color: var(--color-link);
+	}
+
+	.digest img {
+		width: 100%;
+		height: 100%;
+		min-height: 14rem;
+		object-fit: cover;
+	}
+
+	.digest__body {
+		padding: var(--space-m);
+	}
+
+	.digest__tag {
+		margin: 0 0 var(--space-2xs);
+		font-size: var(--step--1);
+		font-weight: 700;
+		color: var(--color-link);
+	}
+
+	.digest h3 {
+		margin: 0 0 var(--space-xs);
+		font-size: var(--step-2);
+		line-height: 1.15;
+	}
+
+	.digest__body p:last-child {
 		margin: 0;
+		font-size: var(--step--1);
+		line-height: 1.5;
+		display: -webkit-box;
+		-webkit-line-clamp: 5;
+		line-clamp: 5;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 
-	.contribution-card {
+	.post-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.post-list li + li {
+		border-top: var(--border-thickness) solid var(--color-background-secondary-2);
+	}
+
+	.post-list a {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-xs);
-		padding: var(--space-m);
-		border-radius: var(--radius-m);
-		border: var(--border-thickness) solid var(--color-background-secondary-2);
-		background-color: var(--color-background-secondary-1);
-	}
-
-	.contribution-card h3 {
-		margin: 0;
-		font-size: var(--step-1);
+		gap: 0.2rem;
+		padding-block: var(--space-s);
 		color: var(--color-text);
+		text-decoration: none;
 	}
 
-	.contribution-card p {
-		margin: 0;
-		flex-grow: 1;
+	.post-list a:hover span {
+		color: var(--color-link);
+	}
+
+	.post-list time {
+		font-size: var(--step--1);
+		color: var(--color-text-secondary);
+	}
+
+	.post-list span {
 		font-size: var(--step-0);
-		color: var(--color-text);
+		font-weight: 600;
+		line-height: 1.35;
 	}
 
-
+	/* Stay in the loop */
 	.loop-band {
 		margin-bottom: var(--space-2xl);
 	}
@@ -416,13 +510,7 @@
 		background: var(--color-background-secondary-1);
 	}
 
-	.loop-band h2 {
-		margin: var(--space-2xs) 0 var(--space-s);
-		font-size: var(--step-3);
-		color: var(--color-text);
-	}
-
-	.loop-band__text p:not(.home-section__eyebrow) {
+	.loop-band__text p:not(.eyebrow) {
 		margin: 0 0 var(--space-m);
 		font-size: var(--step-0);
 		line-height: 1.6;
@@ -454,7 +542,7 @@
 		background: var(--color-background);
 		color: var(--color-text);
 		text-decoration: none;
-		transition: border-color var(--transition-fast, 0.15s);
+		transition: border-color 0.15s ease;
 	}
 
 	.loop-band__channels a:hover,
@@ -465,185 +553,6 @@
 	.loop-band__channels span {
 		font-size: var(--step--1);
 		color: var(--color-text-secondary);
-	}
-
-	@media (max-width: 800px) {
-		.loop-band__inner {
-			grid-template-columns: 1fr;
-			padding: var(--space-m);
-		}
-	}
-
-	.contribution-card a {
-		color: var(--color-link);
-		font-weight: 600;
-	}
-
-	.homepage {
-		position: relative;
-		box-sizing: border-box;
-	}
-
-	.homepage::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 50%;
-		transform: translateX(-50%);
-		width: 100vw;
-		height: 100%;
-		background-image: radial-gradient(
-			circle,
-			var(--pattern-color) 0.8px,
-			transparent 0.8px
-		);
-		background-size: var(--space-m) var(--space-m);
-		z-index: -1;
-	}
-
-	.hero {
-		padding-block: var(--space-m);
-		margin-bottom: var(--space-xl);
-	}
-	
-	.hero-title-area {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		justify-content: center;
-		background-color: var(--color-background);
-		gap: var(--space-l);
-	}
-
-	.hero-title {
-		align-self: flex-start;
-		text-align: left;
-		flex: 1;
-		--hero-text-duration: 0.65s;
-	}
-
-	.hero-title h1,
-	.hero-title .subtitle {
-		opacity: 0;
-		transform: translateY(0.4rem);
-		transition:
-			opacity var(--hero-text-duration) ease-out,
-			transform var(--hero-text-duration) ease-out;
-	}
-
-	.hero-title.is-visible h1 {
-		opacity: 1;
-		transform: translateY(0);
-		transition-delay: 0.05s;
-	}
-
-	.hero-title.is-visible .subtitle {
-		opacity: 1;
-		transform: translateY(0);
-		transition-delay: 0.2s;
-	}
-
-	.hero h1 {
-		font-size: var(--step-4);
-		color: var(--color-text);
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		margin-bottom: var(--space-m);
-	}
-
-	.devrel {
-		line-height: 1;
-	}
-
-	.foundation {
-		font-weight: 200;
-		line-height: 1;
-	}
-
-	.hero-logo-wrap {
-		flex-shrink: 0;
-		width: min(40vw, 200px);
-	}
-
-	.hero .subtitle {
-		font-size: var(--step-1);
-		font-weight: 200;
-		color: var(--color-text);
-	}
-
-	.content-boxes {
-		margin-bottom: var(--space-3xl);
-	}
-
-
-	.content-box {
-		background-color: var(--color-background-secondary-1);
-		padding: var(--space-m);
-		border-radius: var(--radius-m);
-		border: var(--border-thickness) solid var(--color-background-secondary-2);
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		text-align: left;
-		min-height: 300px;
-	}
-
-	.content-box img {
-		width: 3rem;
-		height: 3rem;
-		filter: var(--icon-filter);
-		margin-bottom: var(--space-s);
-	}
-
-	.content-box-heading {
-		font-size: var(--step-3);
-		line-height: 1;
-		color: var(--color-text);
-		margin-bottom: var(--space-s);
-		margin-top: 0;
-	}
-
-	.content-box p {
-		color: var(--color-text);
-		font-size: var(--step-0);
-		flex-grow: 1;
-		margin-bottom: var(--space-s);
-	}
-
-	.content-button {
-		margin-top: auto;
-		padding: var(--space-xs) var(--space-l);
-		background-color: var(--color-button-background);
-		color: var(--color-button-text);
-		border: none;
-		border-radius: var(--radius-pill);
-		cursor: pointer;
-		font-weight: 500;
-		line-height: 1;
-	}
-
-	.content-button:hover {
-		background-color: color-mix(in srgb, var(--color-button-background) 80%, white 20%);
-		color: var(--color-button-text);
-	}
-
-
-	.newsletter-content {
-		text-align: left;
-	}
-
-	.newsletter-content h2 {
-		color: var(--color-text);
-		margin-top: 0;
-		margin-bottom: var(--space-xs);
-		font-size: var(--step-3);
-	}
-
-	.newsletter-content p {
-		color: var(--color-text);
-		margin-bottom: var(--space-s);
-		font-size: var(--step-0);
 	}
 
 	.newsletter-form {
@@ -678,21 +587,8 @@
 
 	@media (min-width: 769px) {
 		.hero {
-			padding-block: var(--space-l);
-		}
-
-		.hero-title-area {
-			flex-direction: row;
-			align-items: center;
-			gap: var(--space-m);
-		}
-
-		.hero-title {
-			padding-top: var(--space-2xl);
-		}
-
-		.hero-logo-wrap {
-			width: calc(40% - var(--space-l));
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			padding-block: var(--space-xl);
 		}
 
 		.hero h1 {
@@ -704,9 +600,30 @@
 		}
 	}
 
+	@media (max-width: 900px) {
+		.latest__grid,
+		.loop-band__inner {
+			grid-template-columns: 1fr;
+		}
+
+		.loop-band__inner {
+			padding: var(--space-m);
+		}
+	}
+
+	@media (max-width: 600px) {
+		.digest {
+			grid-template-columns: 1fr;
+		}
+
+		.digest img {
+			min-height: 10rem;
+			max-height: 12rem;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
-		.hero-title h1,
-		.hero-title .subtitle {
+		.hero-text > * {
 			opacity: 1;
 			transform: none;
 			transition: none;

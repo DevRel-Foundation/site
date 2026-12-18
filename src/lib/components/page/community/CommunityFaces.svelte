@@ -2,6 +2,13 @@
 	import { onMount } from 'svelte';
 	import { COMMUNITY_MEMBERS, type CommunityMember } from '$lib/community-members';
 
+	interface Props {
+		/** 'hero' renders only the rotating faces, without the text column. */
+		variant?: 'section' | 'hero';
+	}
+
+	let { variant = 'section' }: Props = $props();
+
 	const SLOTS = Math.min(12, COMMUNITY_MEMBERS.length);
 	const SWAP_INTERVAL_MS = 2600;
 
@@ -49,16 +56,23 @@
 	});
 </script>
 
-<section class="faces" aria-labelledby="faces-heading">
-	<div class="faces__text">
-		<p class="faces__eyebrow">Our community</p>
-		<h2 id="faces-heading">The people behind the DevRel Foundation</h2>
-		<p>
-			Hosts who moderate our Touchpoints, practitioners who share their work, and contributors who
-			shape discussions and resources on GitHub. Everyone here moves the mission forward.
-		</p>
-		<a class="faces__cta" href="/join">Get involved</a>
-	</div>
+<section
+	class="faces"
+	class:faces--hero={variant === 'hero'}
+	aria-labelledby={variant === 'section' ? 'faces-heading' : undefined}
+	aria-label={variant === 'hero' ? 'Members of the DevRel Foundation community' : undefined}
+>
+	{#if variant === 'section'}
+		<div class="faces__text">
+			<p class="faces__eyebrow">Our community</p>
+			<h2 id="faces-heading">The people behind the DevRel Foundation</h2>
+			<p>
+				Hosts who moderate our Touchpoints, practitioners who share their work, and contributors who
+				shape discussions and resources on GitHub. Everyone here moves the mission forward.
+			</p>
+			<a class="faces__cta" href="/join">Get involved</a>
+		</div>
+	{/if}
 
 	<ul class="faces__grid">
 		{#each visible as member, slot (slot)}
@@ -183,6 +197,11 @@
 	.faces__item a:hover img,
 	.faces__item a:focus-visible img {
 		border-color: var(--color-link);
+	}
+
+	.faces--hero {
+		display: block;
+		margin-bottom: 0;
 	}
 
 	@media (max-width: 800px) {
