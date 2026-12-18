@@ -22,7 +22,7 @@
       <h2>Resources</h2>
       <a href="/learn/resources">Research &amp; resources</a>
       <a href="/blog">Blog</a>
-      <a href="/community/touchpoints">Community Touchpoints</a>
+      <a href="/events">Meetings and events</a>
       <a href="/projects">Projects</a>
       <a href="/brand">Brand guide</a>
     </div>

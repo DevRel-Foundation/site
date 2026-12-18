@@ -8,10 +8,11 @@
 	import TreeIcon from 'iconoir/icons/regular/tree.svg';
 	import HeroLogo from '$lib/components/ui/atoms/HeroLogo.svelte';
 	import TouchpointsBand from '$lib/components/page/touchpoints/TouchpointsBand.svelte';
-	import CommunitySpotlight from '$lib/components/page/touchpoints/CommunitySpotlight.svelte';
+	import CommunityFaces from '$lib/components/page/community/CommunityFaces.svelte';
 	import BlogCard from '$lib/components/ui/molecules/blog/BlogCard.svelte';
 	import type { PageData } from './$types';
 	import {
+		DISCORD_URL,
 		GITHUB_ORG_URL,
 		GOVERNANCE_DISCUSSIONS_URL,
 		LINKEDIN_URL,
@@ -241,30 +242,18 @@
 	</section>
 
 	<div class="layout-section">
-		<CommunitySpotlight />
+		<CommunityFaces />
 	</div>
 
-	<section class="layout-section home-section" aria-labelledby="loop-heading">
-		<p class="home-section__eyebrow">Stay in the loop</p>
-		<h2 id="loop-heading">Two ways to follow along</h2>
-		<div class="u-grid u-grid-2 loop-grid">
-			<div class="loop-card">
-				<h3>Community Digest</h3>
+	<section class="layout-section loop-band" aria-labelledby="loop-heading">
+		<div class="loop-band__inner">
+			<div class="loop-band__text">
+				<p class="home-section__eyebrow">Stay in the loop</p>
+				<h2 id="loop-heading">Never miss a Touchpoint</h2>
 				<p>
-					A monthly summary of what happened in our open calls, discussions, and repositories, and
-					the people who made it happen. Follow it on LinkedIn or read it on our blog.
+					Join the mailing list for session invitations and announcements. Every month, the
+					<a href={digestHref}>Community Digest</a> sums up what happened and who made it happen.
 				</p>
-				<div class="loop-actions">
-					<a class="hero-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"
-						>Follow on LinkedIn ↗</a
-					>
-					<a class="hero-secondary" href={digestHref}>Read the latest issue</a>
-				</div>
-			</div>
-
-			<div class="loop-card newsletter-content">
-				<h3>Mailing list</h3>
-				<p>Get Touchpoint invitations, calendar updates, and community announcements by email.</p>
 				<form class="newsletter-form" onsubmit={handleNewsletterSubmit}>
 					<input
 						type="email"
@@ -276,13 +265,34 @@
 					<button type="submit">Subscribe</button>
 				</form>
 			</div>
+			<ul class="loop-band__channels" aria-label="Follow the DevRel Foundation">
+				<li>
+					<a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"
+						><strong>Community Digest</strong><span>Monthly on LinkedIn ↗</span></a
+					>
+				</li>
+				<li>
+					<a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer"
+						><strong>YouTube</strong><span>Session recordings ↗</span></a
+					>
+				</li>
+				<li>
+					<a href={DISCORD_URL} target="_blank" rel="noopener noreferrer"
+						><strong>Discord</strong><span>Chat with the community ↗</span></a
+					>
+				</li>
+				<li>
+					<a href={GOVERNANCE_DISCUSSIONS_URL} target="_blank" rel="noopener noreferrer"
+						><strong>GitHub</strong><span>Discussions and proposals ↗</span></a
+					>
+				</li>
+			</ul>
 		</div>
 	</section>
 </div>
 
 <style>
-	.hero-actions,
-	.loop-actions {
+	.hero-actions {
 		display: flex;
 		flex-wrap: wrap;
 		gap: var(--space-s);
@@ -357,8 +367,7 @@
 	}
 
 	.latest-grid,
-	.contribution-grid,
-	.loop-grid {
+	.contribution-grid {
 		gap: var(--space-l);
 	}
 
@@ -368,8 +377,7 @@
 		margin: 0;
 	}
 
-	.contribution-card,
-	.loop-card {
+	.contribution-card {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-xs);
@@ -379,23 +387,91 @@
 		background-color: var(--color-background-secondary-1);
 	}
 
-	.loop-card.newsletter-content {
-		border-color: var(--color-accent-green);
-	}
-
-	.contribution-card h3,
-	.loop-card h3 {
+	.contribution-card h3 {
 		margin: 0;
 		font-size: var(--step-1);
 		color: var(--color-text);
 	}
 
-	.contribution-card p,
-	.loop-card p {
+	.contribution-card p {
 		margin: 0;
 		flex-grow: 1;
 		font-size: var(--step-0);
 		color: var(--color-text);
+	}
+
+
+	.loop-band {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.loop-band__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		gap: var(--space-l);
+		align-items: center;
+		padding: var(--space-l);
+		border-radius: var(--radius-l);
+		border: var(--border-thickness) solid var(--color-accent-green);
+		background: var(--color-background-secondary-1);
+	}
+
+	.loop-band h2 {
+		margin: var(--space-2xs) 0 var(--space-s);
+		font-size: var(--step-3);
+		color: var(--color-text);
+	}
+
+	.loop-band__text p:not(.home-section__eyebrow) {
+		margin: 0 0 var(--space-m);
+		font-size: var(--step-0);
+		line-height: 1.6;
+		color: var(--color-text);
+	}
+
+	.loop-band__text a {
+		color: var(--color-link);
+	}
+
+	.loop-band__channels {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: var(--space-s);
+	}
+
+	.loop-band__channels a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		height: 100%;
+		box-sizing: border-box;
+		padding: var(--space-s);
+		border-radius: var(--radius-m);
+		border: var(--border-thickness) solid var(--color-background-secondary-2);
+		background: var(--color-background);
+		color: var(--color-text);
+		text-decoration: none;
+		transition: border-color var(--transition-fast, 0.15s);
+	}
+
+	.loop-band__channels a:hover,
+	.loop-band__channels a:focus-visible {
+		border-color: var(--color-link);
+	}
+
+	.loop-band__channels span {
+		font-size: var(--step--1);
+		color: var(--color-text-secondary);
+	}
+
+	@media (max-width: 800px) {
+		.loop-band__inner {
+			grid-template-columns: 1fr;
+			padding: var(--space-m);
+		}
 	}
 
 	.contribution-card a {
