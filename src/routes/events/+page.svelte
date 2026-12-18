@@ -18,6 +18,11 @@
 			speakers: 'Waldek Mastykarz and Garry Trinder'
 		},
 		{
+			id: 'bynZny8562Y',
+			title: 'Describe your event once: The OpenTechEvents Specification',
+			speakers: 'Raúl Jiménez Ortega'
+		},
+		{
 			id: 'gBekeTU86FA',
 			title: 'From Slides to Websites',
 			speakers: 'Kate Astrid'
@@ -226,7 +231,7 @@
 
 	.collage {
 		display: grid;
-		grid-template-columns: 2fr 1fr;
+		grid-template-columns: 1fr 1fr;
 		grid-template-rows: 1fr 1fr;
 		gap: var(--space-2xs);
 		aspect-ratio: 16 / 9;
@@ -240,10 +245,6 @@
 		height: 100%;
 		object-fit: cover;
 		transition: opacity 0.15s ease;
-	}
-
-	.collage img:first-child {
-		grid-row: 1 / 3;
 	}
 
 	.collage:hover img,
