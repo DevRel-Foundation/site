@@ -120,7 +120,7 @@
 
     .dropdown {
       position: fixed;
-      top: var(--nav-bar-height, 4rem);
+      top: var(--nav-offset, var(--nav-bar-height, 4rem));
       left: 0;
       right: 0;
       height: auto;
@@ -148,7 +148,7 @@
     .dropdown.active::before {
       content: '';
       position: fixed;
-      top: var(--nav-bar-height, 4rem);
+      top: var(--nav-offset, var(--nav-bar-height, 4rem));
       left: 0;
       right: 0;
       height: var(--space-s);

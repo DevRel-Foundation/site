@@ -67,10 +67,11 @@
 			<p class="faces__eyebrow">Our community</p>
 			<h2 id="faces-heading">The people behind the DevRel Foundation</h2>
 			<p>
-				Hosts who moderate our Touchpoints, practitioners who share their work, and contributors who
-				shape discussions and resources on GitHub. Everyone here moves the mission forward.
+				We are practitioners working together to elevate the professional practice of developer
+				relations. Hosts moderate our Touchpoints, speakers share their work, and contributors shape
+				discussions and resources on GitHub.
 			</p>
-			<a class="faces__cta" href="/join">Get involved</a>
+			<a class="faces__cta" href="/about/mission">Our mission</a>
 		</div>
 	{/if}
 

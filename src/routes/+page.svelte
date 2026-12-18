@@ -5,6 +5,7 @@
 	import { identifyWithConsent, trackWithConsent } from '$lib/utils/consent';
 	import TouchpointsBand from '$lib/components/page/touchpoints/TouchpointsBand.svelte';
 	import CommunityFaces from '$lib/components/page/community/CommunityFaces.svelte';
+	import HeroLogo from '$lib/components/ui/atoms/HeroLogo.svelte';
 	import {
 		DISCORD_URL,
 		GOVERNANCE_DISCUSSIONS_URL,
@@ -130,28 +131,29 @@
 
 <div class="homepage">
 	<section class="layout-section hero">
-		<div class="hero-text" class:is-visible={heroTextVisible}>
-			<h1>
-				<span class="devrel">DEVREL</span>
-				<span class="foundation">Foundation</span>
-			</h1>
-			<p class="subtitle">
-				A community of practitioners on a mission to elevate the professional practice of developer
-				relations and increase awareness of it as a driver of business value.
-			</p>
-			<div class="hero-actions">
-				<a class="btn-primary" href="/community/touchpoints">Join a Community Touchpoint</a>
-				<a class="btn-secondary" href="/join">Get involved</a>
+		<div class="hero-title-area">
+			<div class="hero-title" class:is-visible={heroTextVisible}>
+				<h1>
+					<span class="devrel">DEVREL</span>
+					<span class="foundation">Foundation</span>
+				</h1>
+				<p class="subtitle">
+					Fostering growth, community, and best practices in Developer Relations.
+				</p>
+				<div class="hero-actions">
+					<a class="btn-primary" href="/community/touchpoints">Join a Community Touchpoint</a>
+					<a class="btn-secondary" href="/join">Get involved</a>
+				</div>
 			</div>
-			<p class="hero-links">
-				<a href="/about/mission">Our mission →</a>
-				<a href="/about/working-groups">How we work →</a>
-			</p>
-		</div>
-		<div class="hero-faces">
-			<CommunityFaces variant="hero" />
+			<div class="hero-logo-wrap" aria-label="DevRel Foundation Logo" role="img">
+				<HeroLogo />
+			</div>
 		</div>
 	</section>
+
+	<div class="layout-section">
+		<CommunityFaces />
+	</div>
 
 	<TouchpointsBand />
 
@@ -256,21 +258,30 @@
 		z-index: -1;
 	}
 
-	/* Hero */
+	/* Hero (unchanged from the original design) */
 	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space-xl);
-		align-items: center;
-		padding-block: var(--space-l);
-		margin-bottom: var(--space-2xl);
+		padding-block: var(--space-m);
+		margin-bottom: var(--space-xl);
+	}
+	
+	.hero-title-area {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		background-color: var(--color-background);
+		gap: var(--space-l);
 	}
 
-	.hero-text {
+	.hero-title {
+		align-self: flex-start;
+		text-align: left;
+		flex: 1;
 		--hero-text-duration: 0.65s;
 	}
 
-	.hero-text > * {
+	.hero-title h1,
+	.hero-title .subtitle {
 		opacity: 0;
 		transform: translateY(0.4rem);
 		transition:
@@ -278,42 +289,58 @@
 			transform var(--hero-text-duration) ease-out;
 	}
 
-	.hero-text.is-visible > * {
+	.hero-title.is-visible h1 {
 		opacity: 1;
 		transform: translateY(0);
+		transition-delay: 0.05s;
 	}
 
-	.hero-text.is-visible > :nth-child(2) {
-		transition-delay: 0.15s;
+	.hero-title .hero-actions {
+		opacity: 0;
+		transform: translateY(0.4rem);
+		transition:
+			opacity var(--hero-text-duration) ease-out,
+			transform var(--hero-text-duration) ease-out;
 	}
 
-	.hero-text.is-visible > :nth-child(n + 3) {
-		transition-delay: 0.3s;
+	.hero-title.is-visible .hero-actions {
+		opacity: 1;
+		transform: translateY(0);
+		transition-delay: 0.35s;
+	}
+
+	.hero-title.is-visible .subtitle {
+		opacity: 1;
+		transform: translateY(0);
+		transition-delay: 0.2s;
 	}
 
 	.hero h1 {
-		display: flex;
-		flex-direction: column;
-		margin: 0 0 var(--space-m);
 		font-size: var(--step-4);
 		color: var(--color-text);
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		margin-bottom: var(--space-m);
 	}
 
-	.devrel,
-	.foundation {
+	.devrel {
 		line-height: 1;
 	}
 
 	.foundation {
 		font-weight: 200;
+		line-height: 1;
 	}
 
-	.subtitle {
-		margin: 0;
-		max-width: 34rem;
+	.hero-logo-wrap {
+		flex-shrink: 0;
+		width: min(40vw, 200px);
+	}
+
+	.hero .subtitle {
 		font-size: var(--step-1);
-		font-weight: 300;
-		line-height: 1.45;
+		font-weight: 200;
 		color: var(--color-text);
 	}
 
@@ -341,24 +368,6 @@
 	.btn-secondary {
 		border: 1px solid var(--color-link);
 		color: var(--color-link);
-	}
-
-	.hero-links {
-		display: flex;
-		flex-wrap: wrap;
-		gap: var(--space-m);
-		margin: var(--space-m) 0 0;
-		font-size: var(--step--1);
-	}
-
-	.hero-links a {
-		color: var(--color-link);
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.hero-links a:hover {
-		text-decoration: underline;
 	}
 
 	/* Shared headings */
@@ -587,8 +596,21 @@
 
 	@media (min-width: 769px) {
 		.hero {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			padding-block: var(--space-xl);
+			padding-block: var(--space-l);
+		}
+
+		.hero-title-area {
+			flex-direction: row;
+			align-items: center;
+			gap: var(--space-m);
+		}
+
+		.hero-title {
+			padding-top: var(--space-2xl);
+		}
+
+		.hero-logo-wrap {
+			width: calc(40% - var(--space-l));
 		}
 
 		.hero h1 {
@@ -623,7 +645,9 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero-text > * {
+		.hero-title h1,
+		.hero-title .subtitle,
+		.hero-title .hero-actions {
 			opacity: 1;
 			transform: none;
 			transition: none;
