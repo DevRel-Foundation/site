@@ -34,7 +34,11 @@
 		}
 	];
 
+	const GATHERING_IMAGE =
+		'https://events.linuxfoundation.org/wp-content/uploads/2025/05/54397619895_d063f8d709_c.jpg';
+
 	let ossImageFailed = $state(false);
+	let gatheringImageFailed = $state(false);
 </script>
 
 <svelte:head>
@@ -132,18 +136,32 @@
 		<section class="events-section" id="gatherings" aria-labelledby="gatherings-heading">
 			<p class="eyebrow">Self-organized</p>
 			<h2 id="gatherings-heading">Organize a DevRel Foundation gathering</h2>
-			<p>
-				Going to a big event and want to meet other community members there? Anyone can organize a
-				DevRel Foundation gathering, from a meetup or a hallway session to a dinner. Start a
-				discussion on GitHub so others can join, help plan, and spread the word.
-			</p>
-			<div class="actions">
-				<a
-					class="btn-primary"
-					href={GOVERNANCE_DISCUSSIONS_URL}
-					target="_blank"
-					rel="noopener noreferrer">Propose a gathering ↗</a
-				>
+			<div class="event-card">
+				{#if !gatheringImageFailed}
+					<div class="event-card__image">
+						<img
+							src={GATHERING_IMAGE}
+							alt="A group of attendees sitting in a circle talking at a Linux Foundation event"
+							loading="lazy"
+							onerror={() => (gatheringImageFailed = true)}
+						/>
+					</div>
+				{/if}
+				<div class="event-card__body">
+					<p>
+						Going to a big event and want to meet other community members there? Anyone can organize
+						a DevRel Foundation gathering, from a meetup or a hallway session to a dinner. Start a
+						discussion on GitHub so others can join, help plan, and spread the word.
+					</p>
+					<div class="actions">
+						<a
+							class="btn-primary"
+							href={GOVERNANCE_DISCUSSIONS_URL}
+							target="_blank"
+							rel="noopener noreferrer">Propose a gathering ↗</a
+						>
+					</div>
+				</div>
 			</div>
 		</section>
 	</div>
@@ -251,6 +269,10 @@
 	.collage:hover img,
 	.collage:focus-visible img {
 		opacity: 0.85;
+	}
+
+	.event-card__image {
+		align-self: center;
 	}
 
 	.event-card__image img {
