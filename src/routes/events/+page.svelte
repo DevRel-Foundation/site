@@ -66,7 +66,7 @@
 					aria-label="Watch past Community Touchpoints on YouTube"
 				>
 					{#each recentSessions as session (session.id)}
-						<img src="https://i.ytimg.com/vi/{session.id}/hqdefault.jpg" alt="" loading="lazy" />
+						<img src="https://i.ytimg.com/vi/{session.id}/mqdefault.jpg" alt="" loading="lazy" />
 					{/each}
 				</a>
 				<div class="event-card__body">
@@ -230,11 +230,10 @@
 	}
 
 	.collage {
+		align-self: center;
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		grid-template-rows: 1fr 1fr;
 		gap: var(--space-2xs);
-		aspect-ratio: 16 / 9;
 		overflow: hidden;
 		border-radius: var(--radius-m);
 	}
@@ -242,8 +241,10 @@
 	.collage img {
 		display: block;
 		width: 100%;
-		height: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
 		object-fit: cover;
+		object-position: center;
 		transition: opacity 0.15s ease;
 	}
 
