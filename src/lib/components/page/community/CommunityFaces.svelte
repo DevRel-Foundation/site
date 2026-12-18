@@ -67,7 +67,7 @@
 					href={member.url}
 					target={member.url.startsWith('http') ? '_blank' : undefined}
 					rel={member.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-					aria-label="{member.name}, {member.roles.join(', ')}"
+					aria-label={member.name}
 				>
 					{#if !failedImages[member.image]}
 						<img
@@ -82,10 +82,6 @@
 					{:else}
 						<span class="faces__initials" aria-hidden="true">{initials(member.name)}</span>
 					{/if}
-					<span class="faces__label" aria-hidden="true">
-						<strong>{member.name}</strong>
-						<span>{member.roles.join(' · ')}</span>
-					</span>
 				</a>
 			</li>
 		{/each}
@@ -187,30 +183,6 @@
 	.faces__item a:hover img,
 	.faces__item a:focus-visible img {
 		border-color: var(--color-link);
-	}
-
-	.faces__label {
-		position: absolute;
-		left: 50%;
-		bottom: -0.5rem;
-		transform: translate(-50%, 100%);
-		z-index: 2;
-		display: none;
-		flex-direction: column;
-		align-items: center;
-		min-width: max-content;
-		padding: 0.25rem var(--space-xs);
-		border-radius: var(--radius-m);
-		background: var(--color-text);
-		color: var(--color-background);
-		font-size: var(--step--1);
-		line-height: 1.3;
-		text-align: center;
-	}
-
-	.faces__item a:hover .faces__label,
-	.faces__item a:focus-visible .faces__label {
-		display: flex;
 	}
 
 	@media (max-width: 800px) {
