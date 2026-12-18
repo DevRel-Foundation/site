@@ -14,3 +14,10 @@ export const GITHUB_ORG_URL = 'https://github.com/DevRel-Foundation';
 export const MAILING_LIST_URL = 'https://lists.dev-rel.org/g/community';
 export const CHARTER_URL =
 	'https://github.com/DevRel-Foundation/governance/blob/main/Technical_Charter.adoc';
+export const OSS_NA_CFP_URL =
+	'https://events.linuxfoundation.org/open-source-summit-north-america/program/cfp/';
+export const OSS_NA_URL = 'https://events.linuxfoundation.org/open-source-summit-north-america/';
+export const DEVREL_TRACK_DISCUSSION_URL =
+	'https://github.com/DevRel-Foundation/governance/discussions/186';
+export const UNCONFERENCE_DISCUSSION_URL =
+	'https://github.com/DevRel-Foundation/governance/discussions/173';

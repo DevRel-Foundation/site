@@ -39,39 +39,26 @@
 
   const NAV_MENUS: NavMenu[] = [
     {
-      id: 'touchpoints',
-      label: 'Touchpoints',
-      href: '/community/touchpoints',
+      id: 'events',
+      label: 'Events',
+      href: '/events',
       sections: [
         {
-          title: 'Community Touchpoints',
-          description: 'Open, biweekly calls where every conversation starts.',
+          title: 'Online meetings',
+          description: 'Open, biweekly calls where conversations start.',
           items: [
-            { title: 'About Touchpoints', href: '/community/touchpoints' },
+            { title: 'Community Touchpoints', href: '/community/touchpoints' },
             { title: 'Submit a session', href: '/community/touchpoints/submit' },
             { title: 'Community calendar', href: '/calendar' }
           ]
         },
         {
-          title: 'Watch and follow',
-          description: 'Recordings and monthly updates.',
+          title: 'In person',
+          description: 'Where the community meets on site.',
           items: [
-            {
-              title: 'Past sessions on YouTube ↗',
-              href: 'https://www.youtube.com/@DevRelFoundation',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              variant: 'brief'
-            },
-            {
-              title: 'Discord ↗',
-              href: 'https://discord.gg/G7CSTKZcuT',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              variant: 'brief',
-              icon: 'discord',
-              iconAlt: 'Join us on Discord'
-            }
+            { title: 'DevRel track at Open Source Summit 2027', href: '/events#devrel-track' },
+            { title: 'Organize a gathering', href: '/events#gatherings' },
+            { title: 'All meetings and events', href: '/events', variant: 'brief' }
           ]
         }
       ]
