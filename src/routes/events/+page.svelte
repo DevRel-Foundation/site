@@ -6,41 +6,30 @@
 		GOVERNANCE_DISCUSSIONS_URL,
 		OSS_NA_CFP_URL,
 		OSS_NA_URL,
-		UNCONFERENCE_DISCUSSION_URL,
 		YOUTUBE_URL
 	} from '$lib/community';
 
 	const OSS_NA_IMAGE =
 		'https://events.linuxfoundation.org/wp-content/uploads/2026/11/oss-eoss-na-27-snackable.jpg';
 
-	const gatheringExamples = [
+	const recentSessions = [
 		{
-			name: 'Open Source Summit',
-			host: 'The Linux Foundation',
-			href: 'https://events.linuxfoundation.org/open-source-summit-north-america/',
-			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2022/11/OSS-logo-NA-white-H.svg'
+			id: 'zQ1Sl9VB6NQ',
+			title: "Measure, don't guess: Agent Experience in DevRel",
+			speakers: 'Waldek Mastykarz and Garry Trinder'
 		},
 		{
-			name: 'KubeCon + CloudNativeCon',
-			host: 'Cloud Native Computing Foundation (CNCF)',
-			href: 'https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/',
-			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2024/04/kcna26-white.svg'
+			id: 'gBekeTU86FA',
+			title: 'From Slides to Websites',
+			speakers: 'Kate Astrid'
 		},
 		{
-			name: 'PyTorch Conference',
-			host: 'PyTorch Foundation',
-			href: 'https://events.linuxfoundation.org/pytorch-conference/',
-			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2023/10/PyTorch_Conference_2023_horizontal_logo_white.svg'
-		},
-		{
-			name: 'AGNTCon + MCPCon',
-			host: 'Agentic AI Foundation (AAIF)',
-			href: 'https://events.linuxfoundation.org/agntcon-mcpcon-north-america/',
-			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2026/04/AGNTCon-MCPCon-NA-White-Icon.svg'
+			id: 'J0oPv6MzraY',
+			title: 'The Infrastructure Factory',
+			speakers: 'Max Körbächer'
 		}
 	];
 
-	let failedLogos = $state<Record<string, boolean>>({});
 	let ossImageFailed = $state(false);
 </script>
 
@@ -72,17 +61,39 @@
 					</p>
 					<div class="actions">
 						<a class="btn-primary" href="/community/touchpoints">About Touchpoints</a>
-						<a class="btn-secondary" href="/community/touchpoints/submit">Submit a session</a>
-						<a class="btn-secondary" href="/calendar">Community calendar</a>
+						<a class="text-link" href="/community/touchpoints/submit">Submit a session →</a>
 					</div>
-					<p class="small">
-						<a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer"
-							>Watch past sessions on YouTube ↗</a
-						>
-					</p>
 				</div>
 				<NextTouchpoint />
 			</div>
+
+			<h3 class="sessions-heading">Recent sessions</h3>
+			<ul class="sessions">
+				{#each recentSessions as session (session.id)}
+					<li>
+						<a
+							href="https://www.youtube.com/watch?v={session.id}"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<img
+								src="https://i.ytimg.com/vi/{session.id}/hqdefault.jpg"
+								alt=""
+								loading="lazy"
+								width="480"
+								height="360"
+							/>
+							<span class="sessions__title">{session.title}</span>
+							<span class="sessions__speakers">{session.speakers}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
+			<p class="small">
+				<a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer"
+					>All sessions on YouTube ↗</a
+				>
+			</p>
 		</section>
 
 		<section class="events-section" id="devrel-track" aria-labelledby="track-heading">
@@ -137,28 +148,6 @@
 				DevRel Foundation gathering, from a meetup or a hallway session to a dinner. Start a
 				discussion on GitHub so others can join, help plan, and spread the word.
 			</p>
-			<p>For example, at events hosted by the Linux Foundation and its foundations:</p>
-			<ul class="gathering-examples">
-				{#each gatheringExamples as event (event.name)}
-					<li>
-						<a href={event.href} target="_blank" rel="noopener noreferrer">
-							<span class="gathering-examples__logo">
-								{#if !failedLogos[event.logo]}
-									<img
-										src={event.logo}
-										alt={event.name}
-										loading="lazy"
-										onerror={() => (failedLogos[event.logo] = true)}
-									/>
-								{:else}
-									<span class="gathering-examples__fallback">{event.name}</span>
-								{/if}
-							</span>
-							<span class="gathering-examples__host">{event.host}</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
 			<div class="actions">
 				<a
 					class="btn-primary"
@@ -167,18 +156,6 @@
 					rel="noopener noreferrer">Propose a gathering ↗</a
 				>
 			</div>
-		</section>
-
-		<section class="events-section" aria-labelledby="unconference-heading">
-			<p class="eyebrow">Coming up</p>
-			<h2 id="unconference-heading">2027 DRF Unconference</h2>
-			<p>
-				Topic proposals and votes are open. Anyone can propose a topic if they can commit to work on
-				it.
-				<a href={UNCONFERENCE_DISCUSSION_URL} target="_blank" rel="noopener noreferrer"
-					>See how the unconference works ↗</a
-				>
-			</p>
 		</section>
 	</div>
 </div>
@@ -235,8 +212,7 @@
 		margin-top: var(--space-m);
 	}
 
-	.btn-primary,
-	.btn-secondary {
+	.btn-primary {
 		padding: var(--space-xs) var(--space-l);
 		border-radius: var(--radius-pill);
 		font-weight: 600;
@@ -249,9 +225,64 @@
 		color: var(--color-button-text);
 	}
 
-	.btn-secondary {
-		border: 1px solid var(--color-link);
+	.text-link {
+		align-self: center;
 		color: var(--color-link);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.text-link:hover {
+		text-decoration: underline;
+	}
+
+	.sessions-heading {
+		margin: var(--space-l) 0 var(--space-s);
+		font-size: var(--step-1);
+	}
+
+	.sessions {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--space-m);
+	}
+
+	.sessions a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		color: var(--color-text);
+		text-decoration: none;
+	}
+
+	.sessions img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: cover;
+		margin-bottom: var(--space-2xs);
+		border-radius: var(--radius-m);
+		border: var(--border-thickness) solid var(--color-background-secondary-2);
+		transition: border-color 0.15s ease;
+	}
+
+	.sessions a:hover img,
+	.sessions a:focus-visible img {
+		border-color: var(--color-link);
+	}
+
+	.sessions__title {
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.sessions__speakers {
+		font-size: var(--step--1);
+		color: var(--color-text-secondary);
 	}
 
 	.small {
@@ -281,60 +312,6 @@
 		margin: 0 0 var(--space-s);
 	}
 
-	.gathering-examples {
-		list-style: none;
-		margin: var(--space-s) 0 var(--space-m);
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-		gap: var(--space-s);
-	}
-
-	.gathering-examples a {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		overflow: hidden;
-		border-radius: var(--radius-m);
-		border: var(--border-thickness) solid var(--color-background-secondary-2);
-		color: var(--color-text);
-		text-decoration: none;
-		transition: border-color 0.15s ease;
-	}
-
-	.gathering-examples a:hover,
-	.gathering-examples a:focus-visible {
-		border-color: var(--color-link);
-	}
-
-	.gathering-examples__logo {
-		display: grid;
-		place-items: center;
-		height: 6rem;
-		padding: var(--space-s) var(--space-m);
-		background: #222222;
-		box-sizing: border-box;
-	}
-
-	.gathering-examples__logo img {
-		max-width: 100%;
-		max-height: 3.25rem;
-		width: auto;
-		height: auto;
-	}
-
-	.gathering-examples__fallback {
-		color: #ffffff;
-		font-weight: 700;
-		text-align: center;
-	}
-
-	.gathering-examples__host {
-		padding: var(--space-xs) var(--space-s);
-		font-size: var(--step--1);
-		color: var(--color-text-secondary);
-	}
-
 	.event-card h3 {
 		margin: 0;
 		font-size: var(--step-2);
@@ -347,7 +324,8 @@
 
 	@media (max-width: 800px) {
 		.split,
-		.event-card {
+		.event-card,
+		.sessions {
 			grid-template-columns: 1fr;
 		}
 	}
