@@ -11,11 +11,6 @@ const redirects = [
     to: '/about/mission',
     status: 302
   },
-  { 
-    from: /^\/learn\/?$/,
-    to: '/learn/what-is-devrel',
-    status: 302
-  },
   {
     from: /^\/join-us\/?$/,
     to: '/join',

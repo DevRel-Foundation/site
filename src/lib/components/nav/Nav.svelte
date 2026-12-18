@@ -66,7 +66,7 @@
     {
       id: 'learn',
       label: 'Learn',
-      href: '/learn/what-is-devrel',
+      href: '/learn',
       sections: [
         {
           title: 'Learn about DevRel',
