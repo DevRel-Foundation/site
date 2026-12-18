@@ -1,5 +1,4 @@
 <script lang="ts">
-	import NextTouchpoint from '$lib/components/page/touchpoints/NextTouchpoint.svelte';
 	import { MotifConcentricCircles } from '$lib/components/ui/atoms/motifs';
 	import {
 		DEVREL_TRACK_DISCUSSION_URL,
@@ -53,47 +52,32 @@
 		<section class="events-section" aria-labelledby="online-heading">
 			<p class="eyebrow">Online</p>
 			<h2 id="online-heading">Community Touchpoints</h2>
-			<div class="split">
-				<div>
+			<div class="event-card">
+				<a
+					class="collage"
+					href={YOUTUBE_URL}
+					target="_blank"
+					rel="noopener noreferrer"
+					aria-label="Watch past Community Touchpoints on YouTube"
+				>
+					{#each recentSessions as session (session.id)}
+						<img src="https://i.ytimg.com/vi/{session.id}/hqdefault.jpg" alt="" loading="lazy" />
+					{/each}
+				</a>
+				<div class="event-card__body">
+					<h3><a href="/community/touchpoints">Community Touchpoints</a></h3>
+					<p class="meta">Biweekly · 13:00 UTC · Online</p>
 					<p>
-						Open, biweekly calls at 13:00 UTC where practitioners share their work in show-and-tell
-						sessions and open new topics for the community. Every session is recorded.
+						Open calls where practitioners share their work in show-and-tell sessions and open new
+						topics for the community. Every session is recorded and published on
+						<a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer">YouTube ↗</a>.
 					</p>
 					<div class="actions">
 						<a class="btn-primary" href="/community/touchpoints">About Touchpoints</a>
 						<a class="text-link" href="/community/touchpoints/submit">Submit a session →</a>
 					</div>
 				</div>
-				<NextTouchpoint />
 			</div>
-
-			<h3 class="sessions-heading">Recent sessions</h3>
-			<ul class="sessions">
-				{#each recentSessions as session (session.id)}
-					<li>
-						<a
-							href="https://www.youtube.com/watch?v={session.id}"
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							<img
-								src="https://i.ytimg.com/vi/{session.id}/hqdefault.jpg"
-								alt=""
-								loading="lazy"
-								width="480"
-								height="360"
-							/>
-							<span class="sessions__title">{session.title}</span>
-							<span class="sessions__speakers">{session.speakers}</span>
-						</a>
-					</li>
-				{/each}
-			</ul>
-			<p class="small">
-				<a href={YOUTUBE_URL} target="_blank" rel="noopener noreferrer"
-					>All sessions on YouTube ↗</a
-				>
-			</p>
 		</section>
 
 		<section class="events-section" id="devrel-track" aria-labelledby="track-heading">
@@ -198,13 +182,6 @@
 		font-size: var(--step-3);
 	}
 
-	.split {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		gap: var(--space-l);
-		align-items: start;
-	}
-
 	.actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -236,60 +213,6 @@
 		text-decoration: underline;
 	}
 
-	.sessions-heading {
-		margin: var(--space-l) 0 var(--space-s);
-		font-size: var(--step-1);
-	}
-
-	.sessions {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: var(--space-m);
-	}
-
-	.sessions a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
-		color: var(--color-text);
-		text-decoration: none;
-	}
-
-	.sessions img {
-		display: block;
-		width: 100%;
-		height: auto;
-		aspect-ratio: 16 / 9;
-		object-fit: cover;
-		margin-bottom: var(--space-2xs);
-		border-radius: var(--radius-m);
-		border: var(--border-thickness) solid var(--color-background-secondary-2);
-		transition: border-color 0.15s ease;
-	}
-
-	.sessions a:hover img,
-	.sessions a:focus-visible img {
-		border-color: var(--color-link);
-	}
-
-	.sessions__title {
-		font-weight: 600;
-		line-height: 1.3;
-	}
-
-	.sessions__speakers {
-		font-size: var(--step--1);
-		color: var(--color-text-secondary);
-	}
-
-	.small {
-		margin-top: var(--space-s);
-		font-size: var(--step--1);
-	}
-
 	.event-card {
 		display: grid;
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -299,6 +222,33 @@
 		border-radius: var(--radius-l);
 		border: var(--border-thickness) solid var(--color-background-secondary-2);
 		background: var(--color-background-secondary-1);
+	}
+
+	.collage {
+		display: grid;
+		grid-template-columns: 2fr 1fr;
+		grid-template-rows: 1fr 1fr;
+		gap: var(--space-2xs);
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		border-radius: var(--radius-m);
+	}
+
+	.collage img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: opacity 0.15s ease;
+	}
+
+	.collage img:first-child {
+		grid-row: 1 / 3;
+	}
+
+	.collage:hover img,
+	.collage:focus-visible img {
+		opacity: 0.85;
 	}
 
 	.event-card__image img {
@@ -323,9 +273,7 @@
 	}
 
 	@media (max-width: 800px) {
-		.split,
-		.event-card,
-		.sessions {
+		.event-card {
 			grid-template-columns: 1fr;
 		}
 	}
