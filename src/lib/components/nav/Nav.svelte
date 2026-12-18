@@ -6,6 +6,7 @@
   import GitHubIcon from 'iconoir/icons/github.svg';
   import CallToActionButton from '$lib/components/ui/molecules/NavJoinButton.svelte';
   import NavDropdown from '$lib/components/nav/NavDropdown.svelte';
+  import LFBanner from '$lib/components/nav/LFBanner.svelte';
 
   const menuIcons = {
     discord: DiscordIcon,
@@ -241,6 +242,7 @@
 </script>
 
 <nav class="nav">
+  <LFBanner />
   {#if isMenuOpen && isMobile}
     <button
       type="button"
@@ -332,6 +334,9 @@
 <style>
   .nav {
     --nav-bar-height: 4rem;
+    --lf-banner-height: 1.75rem;
+    /* Distance from the top of the viewport to the bottom of the nav bar */
+    --nav-offset: calc(var(--nav-bar-height) + var(--lf-banner-height));
     background-color: var(--color-background);
     border-bottom: var(--border-thickness) solid var(--color-background-secondary-2);
     position: sticky;
@@ -345,7 +350,7 @@
 
   .nav-backdrop {
     position: fixed;
-    top: var(--nav-bar-height);
+    top: var(--nav-offset);
     left: 0;
     right: 0;
     bottom: 0;
@@ -462,7 +467,7 @@
 
   @media (max-width: 768px) {
     .nav-menu.open {
-      max-height: calc(100dvh - var(--nav-bar-height));
+      max-height: calc(100dvh - var(--nav-offset));
       overflow-x: hidden;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;

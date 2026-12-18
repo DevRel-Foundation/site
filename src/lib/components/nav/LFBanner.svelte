@@ -11,12 +11,15 @@
 		background: var(--color-button-background);
 		color: var(--color-button-text);
 		font-size: var(--step--1);
+		line-height: 1;
 	}
 
 	.lf-banner__inner {
 		display: flex;
+		align-items: center;
 		justify-content: flex-end;
-		padding-block: 0.35rem;
+		height: var(--lf-banner-height, 1.75rem);
+		box-sizing: border-box;
 	}
 
 	.lf-banner a {
