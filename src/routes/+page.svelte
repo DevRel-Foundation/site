@@ -1,11 +1,29 @@
 <script lang="ts">
-  import { page } from '$app/state';
-  import { browser } from '$app/environment';
-  import { onMount } from 'svelte';
-  import { identifyWithConsent, trackWithConsent } from '$lib/utils/consent';
-  
+	import { page } from '$app/state';
+	import { browser } from '$app/environment';
+	import { onMount } from 'svelte';
+	import { identifyWithConsent, trackWithConsent } from '$lib/utils/consent';
+	import NetworkIcon from 'iconoir/icons/regular/network-right.svg';
+	import PlantIcon from 'iconoir/icons/regular/watering-soil.svg';
+	import TreeIcon from 'iconoir/icons/regular/tree.svg';
+	import HeroLogo from '$lib/components/ui/atoms/HeroLogo.svelte';
+	import TouchpointsBand from '$lib/components/page/touchpoints/TouchpointsBand.svelte';
+	import CommunitySpotlight from '$lib/components/page/touchpoints/CommunitySpotlight.svelte';
+	import BlogCard from '$lib/components/ui/molecules/blog/BlogCard.svelte';
+	import type { PageData } from './$types';
+	import {
+		GITHUB_ORG_URL,
+		GOVERNANCE_DISCUSSIONS_URL,
+		LINKEDIN_URL,
+		YOUTUBE_URL
+	} from '$lib/community';
+
+	let { data }: { data: PageData } = $props();
+
 	let email = $state('');
 	let heroTextVisible = $state(false);
+
+	const digestHref = $derived(data.latestDigest ? `/blog/${data.latestDigest.slug}` : '/blog');
 
 	onMount(() => {
 		requestAnimationFrame(() => {
@@ -19,7 +37,7 @@
 			alert('Please enter a valid email address');
 			return;
 		}
-		
+
 		await trackNewsletterSignup(email);
 		handleSubscribe(email);
 		email = '';
@@ -34,7 +52,7 @@
 					signup_source: 'homepage',
 					signup_timestamp: new Date().toISOString()
 				});
-				
+
 				await trackWithConsent('newsletter_signup', {
 					email: emailAddress,
 					source: 'homepage',
@@ -54,29 +72,35 @@
 		if (!address || !isValidEmail(address)) {
 			return;
 		}
-		
+
 		const encodedEmail = encodeURIComponent(address.trim());
 		const subscribeUrl = `https://lists.dev-rel.org/g/community/join?email=${encodedEmail}`;
 		window.open(subscribeUrl, '_blank', 'noopener,noreferrer');
 	}
 
-	function handleMissionClick() {
-		window.location.href = '/about/mission';
-	}
-
-	function handleProjectClick() {
-		window.location.href = '/projects';
-	}
-
-	function handleJoinClick() {
-		window.location.href = '/join-us';
-	}
-
-  import NetworkIcon from 'iconoir/icons/regular/network-right.svg';
-  import PlantIcon from 'iconoir/icons/regular/watering-soil.svg';
-  import TreeIcon from 'iconoir/icons/regular/tree.svg';
-  import HeroLogo from '$lib/components/ui/atoms/HeroLogo.svelte';
-  import TouchpointsBand from '$lib/components/page/touchpoints/TouchpointsBand.svelte';
+	const contributionPaths = [
+		{
+			title: 'Show-and-tell sessions',
+			text: 'Practitioners demo the workflows, tools, and experiments they use in their DevRel work. Every session is recorded.',
+			href: YOUTUBE_URL,
+			label: 'Watch on YouTube ↗',
+			external: true
+		},
+		{
+			title: 'Open discussions',
+			text: 'Topics that start at a Touchpoint continue on GitHub, where anyone can propose ideas, review drafts, and shape next steps.',
+			href: GOVERNANCE_DISCUSSIONS_URL,
+			label: 'Join the discussions ↗',
+			external: true
+		},
+		{
+			title: 'Open resources',
+			text: 'Research, guides, and open data that the community builds and maintains together on GitHub.',
+			href: GITHUB_ORG_URL,
+			label: 'Explore on GitHub ↗',
+			external: true
+		}
+	];
 </script>
 
 <svelte:head>
@@ -136,6 +160,10 @@
 				<p class="subtitle">
 					Fostering growth, community, and best practices in Developer Relations.
 				</p>
+				<div class="hero-actions">
+					<a class="hero-primary" href="/community/touchpoints">Join a Community Touchpoint</a>
+					<a class="hero-secondary" href={digestHref}>Read the Community Digest</a>
+				</div>
 			</div>
 			<div class="hero-logo-wrap" aria-label="DevRel Foundation Logo" role="img">
 				<HeroLogo />
@@ -145,45 +173,106 @@
 
 	<section class="layout-section u-grid u-grid-3 content-boxes">
 		<div class="content-box">
-			<img src={PlantIcon} alt="Plant" />
+			<img src={PlantIcon} alt="" />
 			<h3 class="content-box-heading">Our mission</h3>
 			<p>
 				To elevate the professional practice of developer relations and increase awareness of it as a driver of business value.
 			</p>
-			<button class="content-button" onclick={handleMissionClick}>Learn</button>
+			<a class="content-button" href="/about/mission">Learn</a>
 		</div>
 
 		<div class="content-box">
-			<img src={TreeIcon} alt="Tree" />
-			<h3 class="content-box-heading">The projects</h3>
+			<img src={TreeIcon} alt="" />
+			<h3 class="content-box-heading">How we work</h3>
 			<p>
-				We source and innovate on the knowledge, systems, and best practices needed to achieve technology adoption.
+				Conversations start at our Community Touchpoints. Topics that gain momentum grow into interest groups and, over time, working groups.
 			</p>
-			<button class="content-button" onclick={handleProjectClick}>Explore</button>
+			<a class="content-button" href="/about/working-groups">See how</a>
 		</div>
 
 		<div class="content-box">
-			<img src={NetworkIcon} alt="Network" />
+			<img src={NetworkIcon} alt="" />
 			<h3 class="content-box-heading">Join us</h3>
 			<p>
 				Partner with us on <a href="https://discord.gg/G7CSTKZcuT">Discord</a> and <a href="https://github.com/DevRel-Foundation">GitHub</a> to share your voice and collaborate with peers.
 			</p>
-			<button class="content-button" onclick={handleJoinClick}>Get involved</button>
+			<a class="content-button" href="/join">Get involved</a>
 		</div>
 	</section>
 
 	<TouchpointsBand />
 
-	<section class="layout-section newsletter-wrap">
-		<div class="newsletter-section">
-			<div class="newsletter-content">
-				<h2>Subscribe to the mailing list</h2>
-				<p>
-					Stay in the loop with the latest announcements, events, best practices, and other community news.
-				</p>
+	{#if data.latestPosts.length}
+		<section class="layout-section home-section" aria-labelledby="latest-heading">
+			<div class="home-section__header">
+				<div>
+					<p class="home-section__eyebrow">From the blog</p>
+					<h2 id="latest-heading">Latest updates</h2>
+				</div>
+				<a class="home-section__more" href="/blog">All posts →</a>
+			</div>
+			<div class="u-grid u-grid-3 latest-grid">
+				{#each data.latestPosts as post (post.slug)}
+					<BlogCard {post} href="/blog/{post.slug}" />
+				{/each}
+			</div>
+		</section>
+	{/if}
 
+	<section class="layout-section home-section" aria-labelledby="contributing-heading">
+		<p class="home-section__eyebrow">Community in action</p>
+		<h2 id="contributing-heading">What the community is working on</h2>
+		<p class="home-section__lead">
+			Every contribution moves the mission forward, from a five-minute demo to a long-running open resource.
+		</p>
+		<ul class="u-grid u-grid-3 contribution-grid">
+			{#each contributionPaths as path (path.title)}
+				<li class="contribution-card">
+					<h3>{path.title}</h3>
+					<p>{path.text}</p>
+					<a
+						href={path.href}
+						target={path.external ? '_blank' : undefined}
+						rel={path.external ? 'noopener noreferrer' : undefined}>{path.label}</a
+					>
+				</li>
+			{/each}
+		</ul>
+	</section>
+
+	<div class="layout-section">
+		<CommunitySpotlight />
+	</div>
+
+	<section class="layout-section home-section" aria-labelledby="loop-heading">
+		<p class="home-section__eyebrow">Stay in the loop</p>
+		<h2 id="loop-heading">Two ways to follow along</h2>
+		<div class="u-grid u-grid-2 loop-grid">
+			<div class="loop-card">
+				<h3>Community Digest</h3>
+				<p>
+					A monthly summary of what happened in our open calls, discussions, and repositories, and
+					the people who made it happen. Follow it on LinkedIn or read it on our blog.
+				</p>
+				<div class="loop-actions">
+					<a class="hero-primary" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"
+						>Follow on LinkedIn ↗</a
+					>
+					<a class="hero-secondary" href={digestHref}>Read the latest issue</a>
+				</div>
+			</div>
+
+			<div class="loop-card newsletter-content">
+				<h3>Mailing list</h3>
+				<p>Get Touchpoint invitations, calendar updates, and community announcements by email.</p>
 				<form class="newsletter-form" onsubmit={handleNewsletterSubmit}>
-					<input type="email" bind:value={email} placeholder="Enter your email address" required />
+					<input
+						type="email"
+						bind:value={email}
+						placeholder="Enter your email address"
+						aria-label="Email address"
+						required
+					/>
 					<button type="submit">Subscribe</button>
 				</form>
 			</div>
@@ -192,6 +281,128 @@
 </div>
 
 <style>
+	.hero-actions,
+	.loop-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-s);
+		margin-top: var(--space-m);
+	}
+
+	.hero-primary,
+	.hero-secondary {
+		padding: var(--space-xs) var(--space-l);
+		border-radius: var(--radius-pill);
+		font-weight: 600;
+		line-height: 1.2;
+		text-decoration: none;
+	}
+
+	.hero-primary {
+		background: var(--color-button-background);
+		color: var(--color-button-text);
+	}
+
+	.hero-secondary {
+		border: 1px solid var(--color-link);
+		color: var(--color-link);
+	}
+
+	a.content-button {
+		display: inline-block;
+		text-decoration: none;
+	}
+
+	.home-section {
+		margin-bottom: var(--space-2xl);
+	}
+
+	.home-section__header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		gap: var(--space-s);
+		margin-bottom: var(--space-m);
+	}
+
+	.home-section__eyebrow {
+		margin: 0;
+		font-size: var(--step--1);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--color-link);
+	}
+
+	.home-section h2 {
+		margin: var(--space-2xs) 0 var(--space-s);
+		font-size: var(--step-3);
+		color: var(--color-text);
+	}
+
+	.home-section__header h2 {
+		margin-bottom: 0;
+	}
+
+	.home-section__lead {
+		margin: 0 0 var(--space-m);
+		font-size: var(--step-0);
+		color: var(--color-text);
+	}
+
+	.home-section__more {
+		color: var(--color-link);
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.latest-grid,
+	.contribution-grid,
+	.loop-grid {
+		gap: var(--space-l);
+	}
+
+	.contribution-grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.contribution-card,
+	.loop-card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+		padding: var(--space-m);
+		border-radius: var(--radius-m);
+		border: var(--border-thickness) solid var(--color-background-secondary-2);
+		background-color: var(--color-background-secondary-1);
+	}
+
+	.loop-card.newsletter-content {
+		border-color: var(--color-accent-green);
+	}
+
+	.contribution-card h3,
+	.loop-card h3 {
+		margin: 0;
+		font-size: var(--step-1);
+		color: var(--color-text);
+	}
+
+	.contribution-card p,
+	.loop-card p {
+		margin: 0;
+		flex-grow: 1;
+		font-size: var(--step-0);
+		color: var(--color-text);
+	}
+
+	.contribution-card a {
+		color: var(--color-link);
+		font-weight: 600;
+	}
+
 	.homepage {
 		position: relative;
 		box-sizing: border-box;
@@ -289,9 +500,6 @@
 		margin-bottom: var(--space-3xl);
 	}
 
-	.newsletter-wrap {
-		margin-bottom: var(--space-2xl);
-	}
 
 	.content-box {
 		background-color: var(--color-background-secondary-1);
@@ -344,14 +552,6 @@
 		color: var(--color-button-text);
 	}
 
-	.newsletter-section {
-		background-color: var(--color-background-secondary-1);
-		padding: var(--space-m);
-		border-radius: var(--radius-m);
-		border: var(--border-thickness) solid var(--color-accent-green);
-		position: relative;
-		z-index: 1;
-	}
 
 	.newsletter-content {
 		text-align: left;

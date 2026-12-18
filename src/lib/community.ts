@@ -8,3 +8,9 @@ export const TOUCHPOINT_SUBMISSION_GUIDELINES_URL =
 	'https://github.com/DevRel-Foundation/governance/blob/main/touchpoints/submission-guidelines.md';
 export const DISCORD_URL = 'https://discord.gg/G7CSTKZcuT';
 export const LFX_SIGNUP_URL = 'https://docs.linuxfoundation.org/lfx/sso/create-an-account';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/devrel-foundation';
+export const YOUTUBE_URL = 'https://www.youtube.com/@DevRelFoundation';
+export const GITHUB_ORG_URL = 'https://github.com/DevRel-Foundation';
+export const MAILING_LIST_URL = 'https://lists.dev-rel.org/g/community';
+export const CHARTER_URL =
+	'https://github.com/DevRel-Foundation/governance/blob/main/Technical_Charter.adoc';

@@ -7,8 +7,8 @@
 
 	const moreWays = [
 		{
-			title: 'Working groups',
-			text: 'Collaborate on Foundation projects with other contributors.',
+			title: 'Start a topic',
+			text: 'See how Touchpoint conversations grow into interest groups and working groups.',
 			href: '/about/working-groups'
 		},
 		{
@@ -18,7 +18,7 @@
 		},
 		{
 			title: 'Mailing list',
-			text: 'Get announcements and discussions by email.',
+			text: 'Get Touchpoint invitations and announcements by email.',
 			href: 'https://lists.dev-rel.org/g/community/join',
 			external: true
 		}

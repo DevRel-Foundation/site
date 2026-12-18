@@ -39,23 +39,86 @@
 
   const NAV_MENUS: NavMenu[] = [
     {
+      id: 'touchpoints',
+      label: 'Touchpoints',
+      href: '/community/touchpoints',
+      sections: [
+        {
+          title: 'Community Touchpoints',
+          description: 'Open, biweekly calls where every conversation starts.',
+          items: [
+            { title: 'About Touchpoints', href: '/community/touchpoints' },
+            { title: 'Submit a session', href: '/community/touchpoints/submit' },
+            { title: 'Community calendar', href: '/calendar' }
+          ]
+        },
+        {
+          title: 'Watch and follow',
+          description: 'Recordings and monthly updates.',
+          items: [
+            {
+              title: 'Past sessions on YouTube ↗',
+              href: 'https://www.youtube.com/@DevRelFoundation',
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              variant: 'brief'
+            },
+            {
+              title: 'Discord ↗',
+              href: 'https://discord.gg/G7CSTKZcuT',
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              variant: 'brief',
+              icon: 'discord',
+              iconAlt: 'Join us on Discord'
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'learn',
+      label: 'Learn',
+      href: '/learn/what-is-devrel',
+      sections: [
+        {
+          title: 'Learn about DevRel',
+          description: 'Research, guides, and open resources from the community.',
+          items: [
+            { title: 'What is developer relations?', href: '/learn/what-is-devrel' },
+            { title: 'Research & resources', href: '/learn/resources' },
+            { title: 'Projects', href: '/projects' }
+          ]
+        },
+        {
+          title: 'Open source',
+          description: 'Code, data, and frameworks on GitHub.',
+          items: [
+            {
+              title: 'GitHub ↗',
+              href: 'https://github.com/devrel-foundation/',
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              variant: 'brief',
+              icon: 'github',
+              iconAlt: 'Explore our GitHub'
+            }
+          ]
+        }
+      ]
+    },
+    {
       id: 'about',
       label: 'About',
       href: '/about/mission',
       sections: [
         {
           title: 'About the DevRel Foundation',
-          description: 'Our mission, governance, and community meetings.',
+          description: 'Our mission and how the community works together.',
           items: [
             { title: 'Mission', href: '/about/mission' },
+            { title: 'How we work', href: '/about/working-groups' },
             { title: 'Governance', href: '/about/governance' },
-            { title: 'Working groups', href: '/about/working-groups' },
-            { title: 'Community Touchpoints', href: '/community/touchpoints' },
-            {
-              title: 'Community calendar',
-              href: '/calendar',
-              rel: 'noopener noreferrer'
-            },
             { title: 'Contact', href: '/contact' }
           ]
         },
@@ -76,70 +139,6 @@
               target: '_blank',
               rel: 'noopener noreferrer',
               variant: 'brief'
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'learn',
-      label: 'Learn',
-      href: '/learn/what-is-devrel',
-      sections: [
-        {
-          title: 'Learn about DevRel',
-          description: 'Research, guides, and introductions to developer relations.',
-          items: [
-            { title: 'Research & resources', href: '/learn/resources' },
-            { title: 'What is developer relations?', href: '/learn/what-is-devrel' }
-          ]
-        },
-        {
-          title: 'Community resources',
-          description: 'Join the conversation with fellow DevRel professionals.',
-          items: [
-            {
-              title: 'Discord ↗',
-              href: 'https://discord.gg/G7CSTKZcuT',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              variant: 'brief',
-              icon: 'discord',
-              iconAlt: 'Join us on Discord'
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'projects',
-      label: 'Projects',
-      href: '/projects',
-      sections: [
-        {
-          title: 'Get involved',
-          description: 'Explore open projects and contribute to the foundation.',
-          items: [
-            { title: 'Explore projects', href: '/projects' },
-            {
-              title: 'Contribute',
-              href: '/join-us',
-              rel: 'noopener noreferrer'
-            }
-          ]
-        },
-        {
-          title: 'Project resources',
-          description: 'Open-source code, data, and frameworks on GitHub.',
-          items: [
-            {
-              title: 'GitHub ↗',
-              href: 'https://github.com/devrel-foundation/',
-              target: '_blank',
-              rel: 'noopener noreferrer',
-              variant: 'brief',
-              icon: 'github',
-              iconAlt: 'Explore our GitHub'
             }
           ]
         }
