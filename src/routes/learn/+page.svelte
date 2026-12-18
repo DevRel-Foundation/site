@@ -70,6 +70,11 @@
 		gap: var(--space-m);
 	}
 
+	/* Cancel the global .container li + li spacing so all cards line up */
+	.learn__grid li {
+		margin: 0;
+	}
+
 	.learn__grid a {
 		display: flex;
 		flex-direction: column;
@@ -92,6 +97,9 @@
 	.learn__grid h2 {
 		margin: 0 0 var(--space-xs);
 		font-size: var(--step-1);
+		line-height: 1.2;
+		/* Same title height in every card, even when one wraps to two lines */
+		min-height: 2.4em;
 	}
 
 	.learn__grid p {
