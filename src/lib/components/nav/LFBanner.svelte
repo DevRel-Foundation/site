@@ -18,7 +18,7 @@
 			aria-label="The Linux Foundation Projects"
 		>
 			{#if !logoFailed}
-				<img src={LOGO_SRC} alt="" height="14" onerror={() => (logoFailed = true)} />
+				<img src={LOGO_SRC} alt="" height="14" width="257" onerror={() => (logoFailed = true)} />
 			{:else}
 				<span class="lf-banner__text">A Linux Foundation project</span>
 			{/if}
