@@ -43,9 +43,20 @@ Raul also proposed that parts of the specification could become part of DRF. We 
 
 [Session details](https://github.com/DevRel-Foundation/governance/blob/main/touchpoints/sessions/2026-12-09-opentechevents-specification.md) and [opentechevents.org](https://opentechevents.org/).
 
-**December 16: Measure, don't guess: Agent Experience in DevRel.** Waldek Mastykarz and Garry Trinder, Microsoft, looked at a gap many DevRel teams have now. Teams add things to improve the agent experience of their products, like agent-friendly docs or MCP servers, but they don't measure whether those changes work, or whether agents actually use their products well. Agent Experience (AX) measures two things: does the agent find your technology and choose it, and does it then use it correctly? Their advice: treat every best practice for agents as a guess until you test it. Run the same task with agents many times, change one thing, such as a docs page or an example, and compare the results. [Session details](https://github.com/DevRel-Foundation/governance/blob/main/touchpoints/sessions/2026-12-16-ai-agents-are-your-new-developer-audience.md).
+**December 16: Measure, don't guess: Agent Experience in DevRel.** Waldek Mastykarz and Garry Trinder, Microsoft, opened with a quick poll: almost everyone in the call had shipped a skill or an MCP server, but few could show that it helps. Building these things is easy now. Knowing whether they improve what agents do with your product is the hard part, and DevRel teams are well placed to answer it. [Session details](https://github.com/DevRel-Foundation/governance/blob/main/touchpoints/sessions/2026-12-16-ai-agents-are-your-new-developer-audience.md).
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/zQ1Sl9VB6NQ" title="Measure, don't guess: Agent Experience in DevRel, with Waldek Mastykarz and Garry Trinder" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+What came out of the session:
+
+- **Start with a baseline.** Before you add anything, see what the agent does on its own. When they asked a coding agent to build with SharePoint Framework, it used a version from 2020, six years out of date.
+- **Building isn't the mistake, not measuring is.** A docs MCP server gave them no improvement: the agent had already decided what to do from its training data and never called the tools.
+- **An evaluation is simpler than it sounds.** You need a real developer task and prompt, the agent setup (harness, model, extensions, even the operating system), and checks for what good looks like. DevRel teams already know all three. And always build and run the code the agent writes.
+- **Track score and cost together.** In one test, they went from 74% of checks passed for 49 cents to every check passed for about 2 cents.
+- **Fixing docs can beat adding a skill.** A docs fix helps every agent at once, while a skill is one more thing developers have to find, install, and keep up to date.
+- **Bring facts, not hunches.** "Four out of five runs did this" makes a stronger case to a product team than an opinion.
+
+Their invitation: read the [AX Practitioner Playbook](https://developer.microsoft.com/blog/introducing-the-agent-experience-ax-practitioner-playbook/) and run your first evaluation. Pick an agent, a model, and a task, and observe what happens.
 
 ### New: Touchpoint submission guidelines
 
@@ -94,7 +105,7 @@ Contributors to the discussion will join the program committees. Do you have a s
 
 Community Touchpoints are open calls at 13:00 UTC, and they continue in 2027. Find every session in your time zone in the [community calendar](/calendar).
 
-- **January 13, 2027:** Marcos Placona, DevRel Bridge, "Write it down once: giving DevRel agents the context they keep asking for". How to record your developer audience and funnel once, in a Markdown file in your repo, so every agent doing DevRel work starts from the same facts. [Session details](https://github.com/DevRel-Foundation/governance/blob/main/touchpoints/sessions/2027-01-13-write-it-down-once-giving-devrel-agents-the-context-they-keep-asking-for.md)
+- **January 13, 2027:** Marcos Placona, DevRel Bridge, "Write it down once: giving DevRel agents the context they keep asking for". How to record your developer audience and funnel once, in a Markdown file in your repo, so every agent doing DevRel work starts from the same facts. Poncho Sandoval will moderate the call. [Session details](https://github.com/DevRel-Foundation/governance/blob/main/touchpoints/sessions/2027-01-13-write-it-down-once-giving-devrel-agents-the-context-they-keep-asking-for.md)
 
 Coming in 2027, with dates to be confirmed: the three sessions that passed review this month, on blogging workflows, preparing conference talks, and keeping docs in step with the product.
 
