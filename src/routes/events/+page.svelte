@@ -9,6 +9,39 @@
 		UNCONFERENCE_DISCUSSION_URL,
 		YOUTUBE_URL
 	} from '$lib/community';
+
+	const OSS_NA_IMAGE =
+		'https://events.linuxfoundation.org/wp-content/uploads/2026/11/oss-eoss-na-27-snackable.jpg';
+
+	const gatheringExamples = [
+		{
+			name: 'Open Source Summit',
+			host: 'The Linux Foundation',
+			href: 'https://events.linuxfoundation.org/open-source-summit-north-america/',
+			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2022/11/OSS-logo-NA-white-H.svg'
+		},
+		{
+			name: 'KubeCon + CloudNativeCon',
+			host: 'Cloud Native Computing Foundation (CNCF)',
+			href: 'https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/',
+			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2024/04/kcna26-white.svg'
+		},
+		{
+			name: 'PyTorch Conference',
+			host: 'PyTorch Foundation',
+			href: 'https://events.linuxfoundation.org/pytorch-conference/',
+			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2023/10/PyTorch_Conference_2023_horizontal_logo_white.svg'
+		},
+		{
+			name: 'AGNTCon + MCPCon',
+			host: 'Agentic AI Foundation (AAIF)',
+			href: 'https://events.linuxfoundation.org/agntcon-mcpcon-north-america/',
+			logo: 'https://events.linuxfoundation.org/wp-content/uploads/2026/04/AGNTCon-MCPCon-NA-White-Icon.svg'
+		}
+	];
+
+	let failedLogos = $state<Record<string, boolean>>({});
+	let ossImageFailed = $state(false);
 </script>
 
 <svelte:head>
@@ -56,23 +89,35 @@
 			<p class="eyebrow">In person · 2027</p>
 			<h2 id="track-heading">DevRel track at Open Source Summit</h2>
 			<div class="event-card">
-				<div class="event-card__date" aria-hidden="true">
-					<span>May</span>
-					<strong>17–19</strong>
-					<span>2027</span>
-				</div>
-				<div>
+				{#if !ossImageFailed}
+					<a
+						class="event-card__image"
+						href={OSS_NA_URL}
+						target="_blank"
+						rel="noopener noreferrer"
+						tabindex="-1"
+						aria-hidden="true"
+					>
+						<img src={OSS_NA_IMAGE} alt="" loading="lazy" onerror={() => (ossImageFailed = true)} />
+					</a>
+				{/if}
+				<div class="event-card__body">
 					<h3>
 						<a href={OSS_NA_URL} target="_blank" rel="noopener noreferrer"
 							>Open Source Summit North America ↗</a
 						>
 					</h3>
-					<p class="meta">Vancouver, Canada</p>
+					<p class="meta">May 17–19, 2027 · Vancouver, Canada</p>
 					<p>
-						The community shaped a new DevRel track in an
+						<strong>What is Open Source Summit?</strong> It is the Linux Foundation's vendor-neutral
+						conference for open source developers, maintainers, and community leaders. Its program covers
+						topics such as Linux, security, cloud, open AI, and open source program management.
+					</p>
+					<p>
+						In 2027 it includes a new DevRel track, shaped by the community in an
 						<a href={DEVREL_TRACK_DISCUSSION_URL} target="_blank" rel="noopener noreferrer"
 							>open discussion ↗</a
-						>. Members of the community will be there, as speakers, program committee members, and
+						>. Members of the community will be there as speakers, program committee members, and
 						attendees. The track will also be part of Open Source Summit Europe and Japan in 2027.
 					</p>
 					<div class="actions">
@@ -92,6 +137,28 @@
 				DevRel Foundation gathering, from a meetup or a hallway session to a dinner. Start a
 				discussion on GitHub so others can join, help plan, and spread the word.
 			</p>
+			<p>For example, at events hosted by the Linux Foundation and its foundations:</p>
+			<ul class="gathering-examples">
+				{#each gatheringExamples as event (event.name)}
+					<li>
+						<a href={event.href} target="_blank" rel="noopener noreferrer">
+							<span class="gathering-examples__logo">
+								{#if !failedLogos[event.logo]}
+									<img
+										src={event.logo}
+										alt={event.name}
+										loading="lazy"
+										onerror={() => (failedLogos[event.logo] = true)}
+									/>
+								{:else}
+									<span class="gathering-examples__fallback">{event.name}</span>
+								{/if}
+							</span>
+							<span class="gathering-examples__host">{event.host}</span>
+						</a>
+					</li>
+				{/each}
+			</ul>
 			<div class="actions">
 				<a
 					class="btn-primary"
@@ -193,32 +260,79 @@
 	}
 
 	.event-card {
-		display: flex;
+		display: grid;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 		gap: var(--space-l);
-		align-items: flex-start;
+		align-items: start;
 		padding: var(--space-l);
 		border-radius: var(--radius-l);
 		border: var(--border-thickness) solid var(--color-background-secondary-2);
 		background: var(--color-background-secondary-1);
 	}
 
-	.event-card__date {
-		flex-shrink: 0;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		padding: var(--space-s) var(--space-m);
+	.event-card__image img {
+		display: block;
+		width: 100%;
+		height: auto;
 		border-radius: var(--radius-m);
-		background: var(--color-button-background);
-		color: var(--color-button-text);
-		text-transform: uppercase;
-		font-size: var(--step--1);
-		font-weight: 600;
 	}
 
-	.event-card__date strong {
-		font-size: var(--step-2);
-		line-height: 1.1;
+	.event-card__body p {
+		margin: 0 0 var(--space-s);
+	}
+
+	.gathering-examples {
+		list-style: none;
+		margin: var(--space-s) 0 var(--space-m);
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		gap: var(--space-s);
+	}
+
+	.gathering-examples a {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		overflow: hidden;
+		border-radius: var(--radius-m);
+		border: var(--border-thickness) solid var(--color-background-secondary-2);
+		color: var(--color-text);
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+	}
+
+	.gathering-examples a:hover,
+	.gathering-examples a:focus-visible {
+		border-color: var(--color-link);
+	}
+
+	.gathering-examples__logo {
+		display: grid;
+		place-items: center;
+		height: 6rem;
+		padding: var(--space-s) var(--space-m);
+		background: #222222;
+		box-sizing: border-box;
+	}
+
+	.gathering-examples__logo img {
+		max-width: 100%;
+		max-height: 3.25rem;
+		width: auto;
+		height: auto;
+	}
+
+	.gathering-examples__fallback {
+		color: #ffffff;
+		font-weight: 700;
+		text-align: center;
+	}
+
+	.gathering-examples__host {
+		padding: var(--space-xs) var(--space-s);
+		font-size: var(--step--1);
+		color: var(--color-text-secondary);
 	}
 
 	.event-card h3 {
@@ -235,7 +349,6 @@
 		.split,
 		.event-card {
 			grid-template-columns: 1fr;
-			flex-direction: column;
 		}
 	}
 </style>
