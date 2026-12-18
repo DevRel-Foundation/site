@@ -334,7 +334,7 @@
 <style>
   .nav {
     --nav-bar-height: 4rem;
-    --lf-banner-height: 1.75rem;
+    --lf-banner-height: 2.25rem;
     /* Distance from the top of the viewport to the bottom of the nav bar */
     --nav-offset: calc(var(--nav-bar-height) + var(--lf-banner-height));
     background-color: var(--color-background);
