@@ -1,154 +1,133 @@
 <script lang="ts">
-  import { goto } from '$app/navigation';
-  import StrategyIcon from 'iconoir/icons/strategy.svg';
-  import DownloadIcon from 'iconoir/icons/download.svg';
-  import HeadsetIcon from 'iconoir/icons/headset-solid.svg';
-  import GitHubIcon from 'iconoir/icons/github.svg';
-  import MailIcon from 'iconoir/icons/mail.svg';
-  import DiscordIcon from 'iconoir/icons/regular/discord.svg';
-  import CalendarIcon from 'iconoir/icons/regular/calendar.svg';
-  import ActionCard from '$lib/components/ui/molecules/ActionCard.svelte';
+	import GitHubIcon from 'iconoir/icons/github.svg';
+	import { MotifConcentricCircles } from '$lib/components/ui/atoms/motifs';
+	import { CHARTER_URL, DISCORD_URL, GOVERNANCE_DISCUSSIONS_URL } from '$lib/community';
 
-  function scrollToGroups() {
-    document.getElementById('groups')?.scrollIntoView({ behavior: 'smooth' });
-  }
+	const stages = [
+		{
+			step: '1',
+			title: 'Community Touchpoints',
+			text: 'Anyone can bring a topic to a biweekly Touchpoint, through a show-and-tell session or an open discussion. This is where every conversation starts.',
+			current: true
+		},
+		{
+			step: '2',
+			title: 'Interest groups',
+			text: 'When a topic keeps coming back and a few people want to go deeper, it can become an interest group that meets and works in the open.',
+			current: false
+		},
+		{
+			step: '3',
+			title: 'Working groups',
+			text: 'When an interest group has a clear scope, objectives, and active contributors, it can become a working group formed under the Technical Charter.',
+			current: false
+		}
+	];
+
+	const previousGroups = [
+		{
+			name: 'Community Engagement and Support',
+			text: 'Documented approaches and frameworks that help organizations build, nurture, and scale developer communities.',
+			repo: 'wg-community-engagement-support'
+		},
+		{
+			name: 'Resources',
+			text: 'Built open-data tools such as the persona library, tools catalog, and events directory.',
+			repo: 'wg-resource-aggregation'
+		}
+	];
 </script>
 
-
 <svelte:head>
-	<title>Working groups | Projects | Developer Relations Foundation</title>
+	<title>How we work | About | Developer Relations Foundation</title>
+	<meta
+		name="description"
+		content="How the DevRel Foundation community works: conversations start at Community Touchpoints and can grow into interest groups and working groups."
+	/>
 </svelte:head>
 
-<div class="container">
-		<h1>DevRel Foundation working groups</h1>
-
-
-		<h2>What are working groups?</h2>
-
+<div class="motif-section how-page">
+	<MotifConcentricCircles />
+	<div class="container">
+		<h1>How we work</h1>
 		<p>
-
-		   Working groups are volunteer-led teams within the Developer Relations Foundation that focus on specific DevRel topics or challenges. They collaborate to create open-source resources, best practices, and frameworks to support the DevRel community.
-
+			The DevRel Foundation community works toward one <a href="/about/mission" class="link"
+				>mission</a
+			>: to elevate the professional practice of developer relations and increase awareness of it as
+			a driver of business value. The
+			<a href={CHARTER_URL} class="link" target="_blank" rel="noopener noreferrer"
+				>Technical Charter ↗</a
+			> defines how that work is organized.
+		</p>
+		<p>
+			Today, our work starts at the <a href="/community/touchpoints" class="link"
+				>Community Touchpoints</a
+			>. Topics raised there can grow, step by step, into longer-term groups.
 		</p>
 
+		<h2>From conversation to working group</h2>
+		<ol class="stages">
+			{#each stages as stage (stage.step)}
+				<li class="stage" class:stage--current={stage.current}>
+					<span class="stage__step" aria-hidden="true">{stage.step}</span>
+					<div>
+						<h3>
+							{stage.title}
+							{#if stage.current}<span class="stage__badge">Where we are now</span>{/if}
+						</h3>
+						<p>{stage.text}</p>
+					</div>
+				</li>
+			{/each}
+		</ol>
 
-		<p class="question">Working groups are public and open for anybody to join!</p>
-
-		<p>
-			Participating in working groups and projects is the best way to immerse yourself in
-			the DevRel community. Working groups meet regularly to discuss, track progress, and collaborate on projects addressing some of the biggest challenges DevRel professionals face today.
-		</p>
-
+		<h2>Start a topic</h2>
 		<ul class="list">
-			<li class="list-item">How should a DevRel organization be structured?</li>
-			<li class="list-item">What are the best practices for measuring DevRel impact?</li>
-			<li class="list-item">How can we improve community engagement and developer experience?</li>
-			<li class="list-item">What tools and resources can help DevRel teams succeed?</li>
-			<li class="list-item">etc, ...</li>
-		</ul>
-
-		<p>We welcome participation from individuals across experience levels, as well as organizations, eager to jump in and contribute to the goals of the working groups and achieve success for the role Developer Relations plays in the industry.
-			
-			
-		</p>
-
-
-		<h2>How it works</h2>
-
-
-
-		<p>
-			A <strong>working group manager</strong> is a leadership position within working groups responsible for keeping the group focused, organized, and moving forward. They help create an environment where all working group participants can share ideas, co-create meaningful outputs, and make an impact in the DevRel ecosystem. Working group managers are appointed by the Steering Committee and act as a liaison between the working group and the overall community.
-		</p>
-
-		<ul class="list">
-			<li class="list-item">Working groups are formed on a rolling basis.</li>
-			<li class="list-item">Each working group should have clearly scoped objectives.</li>
-			<li class="list-item">Contributors can participate asynchronously through GitHub or collaboratively during working group calls.
+			<li class="list-item">
+				<a href="/community/touchpoints/submit" class="link">Submit a Touchpoint session</a> to share
+				your work or open a discussion.
 			</li>
-			<li class="list-item">Outputs are openly published and maintained as living project resources.</li>
+			<li class="list-item">
+				Propose a topic in our
+				<a href={GOVERNANCE_DISCUSSIONS_URL} class="link" target="_blank" rel="noopener noreferrer"
+					>GitHub discussions ↗</a
+				>.
+			</li>
+			<li class="list-item">
+				Talk it through with other practitioners on
+				<a href={DISCORD_URL} class="link" target="_blank" rel="noopener noreferrer">Discord ↗</a>.
+			</li>
 		</ul>
 
-
-		<div class="u-grid u-grid-3 wg-cards-grid">
-			<ActionCard
-				icon={DownloadIcon}
-				title="Sourcing"
-				description="Some groups curate and evaluate proven frameworks, models, templates, and resources from across the ecosystem. By consolidating what already works, legitimacy and consistency are achieved through trustworthy guides."
-				ctaLabel="Learning resources →"
-				onclick={() => goto('/learn/resources')}
-			/>
-
-			<ActionCard
-				icon={StrategyIcon}
-				title="Innovation"
-				description="Some groups focus on experimental initiatives designed to fill gaps in the field. Each innovation working group is launched around a clearly defined problem statement."
-				ctaLabel="Explore projects →"
-				onclick={() => goto('/projects')}
-			/>
-
-			<ActionCard
-				icon={HeadsetIcon}
-				title="Calls"
-				description="Working groups meet regularly on their specific projects. Community calls bring together the entire community to hear reports on progress and share updates."
-				ctaLabel="Find a working group →"
-				onclick={scrollToGroups}
-			/>
+		<h2 id="previous-groups">Previous working groups</h2>
+		<p>
+			These groups were formed in the Foundation's first phase. Their work remains open on GitHub,
+			and their topics are welcome back at the Touchpoints.
+		</p>
+		<div class="u-grid u-grid-2 previous-grid">
+			{#each previousGroups as group (group.repo)}
+				<div class="previous-card">
+					<h3>{group.name}</h3>
+					<p>{group.text}</p>
+					<a
+						href="https://github.com/DevRel-Foundation/{group.repo}"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<img src={GitHubIcon} alt="" class="social-icon" />
+						{group.repo}
+					</a>
+				</div>
+			{/each}
 		</div>
-
-
-		<h2 id="groups">Active working groups</h2>
-
-		<h3>Community Engagement and Support</h3>
-		<p>The Community Engagement and Support Working Group documents standardized approaches and frameworks that help organizations to build, nurture, and scale developer communities.</p>
-
-		<p>
-		<a href="https://github.com/DevRel-Foundation/wg-community-engagement-support">
-			<img src={GitHubIcon} alt="Learn more" class="social-icon" /> wg-community-engagement-support
-		</a>
-
-		</p>
-		<p>
-		<a href="https://lists.dev-rel.org/g/wg-community-engagement-support">
-			<img src={MailIcon} alt="Subscribe" class="social-icon" /> wg-community-engagement-support@lists.dev-rel.org
-		</a>
-		</p>
-
-		<p>
-		<a href="https://discord.gg/G7CSTKZcuT">
-			<img src={DiscordIcon} alt="Let's chat" class="social-icon" /> #community-engage-support
-		</a>
-		</p>
-
-		<h3>Resources</h3>
-		<p>The Resources Working Group innovates on building open-data tools such as the persona library, tools catalog, and events directory to support DevRel activities.</p>
-
-		<p>
-		<a href="https://github.com/DevRel-Foundation/wg-resource-aggregation">
-			<img src={GitHubIcon} alt="Learn more" class="social-icon" /> wg-resource-aggregation
-		</a>
-
-		</p>
-		<p>
-		<a href="https://lists.dev-rel.org/g/wg-resource-aggregation">
-			<img src={MailIcon} alt="Subscribe" class="social-icon" /> wg-resource-aggregation@lists.dev-rel.org
-		</a>
-		</p>
-
-		<p>
-		<a href="https://discord.gg/G7CSTKZcuT">
-			<img src={DiscordIcon} alt="Let's chat" class="social-icon" /> #resource-aggregation
-		</a>
-		</p>
-
-		<p>
-		<a href="https://lists.dev-rel.org/g/wg-resource-aggregation/calendar">
-			<img src={CalendarIcon} alt="Join a call" class="social-icon" /></a> First Thursday of each month (<a href="https://github.com/DevRel-Foundation/wg-resource-aggregation/discussions/categories/working-group-calls">Agenda and notes</a>)
-		</p>
-
+	</div>
 </div>
 
 <style>
+	.how-page {
+		position: relative;
+	}
+
 	.container {
 		margin-bottom: var(--space-2xl);
 	}
@@ -158,38 +137,96 @@
 		margin-bottom: var(--space-s);
 	}
 
+	.stages {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 var(--space-l);
+		display: grid;
+		gap: var(--space-s);
+	}
+
+	.stage {
+		display: flex;
+		gap: var(--space-m);
+		align-items: flex-start;
+		padding: var(--space-m);
+		border-radius: var(--radius-m);
+		border: var(--border-thickness) solid var(--color-background-secondary-2);
+		background: var(--color-background-secondary-1);
+	}
+
+	.stage--current {
+		border-color: var(--color-link);
+	}
+
+	.stage__step {
+		flex-shrink: 0;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		background: var(--color-button-background);
+		color: var(--color-button-text);
+		font-weight: 700;
+	}
+
+	.stage h3 {
+		margin: 0 0 var(--space-2xs);
+		font-size: var(--step-1);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	.stage p {
+		margin: 0;
+	}
+
+	.stage__badge {
+		font-size: var(--step--1);
+		font-weight: 600;
+		padding: 0.15em 0.6em;
+		border-radius: var(--radius-pill);
+		border: 1px solid var(--color-link);
+		color: var(--color-link);
+	}
+
 	.list {
-		list-style-type: disc;
-		margin-left: 1.5rem;
-		margin-bottom: var(--space-xs);
-		font-size: var(--step-0);
-		line-height: 1.6;
-		color: var(--color-text);
+		padding-left: var(--space-m);
+		margin-bottom: var(--space-l);
 	}
 
 	.list-item {
-		margin-bottom: var(--space-xs);
-		font-size: var(--step-0);
+		margin-bottom: var(--space-2xs);
 	}
 
-	.wg-cards-grid {
-		margin-top: var(--space-m);
+	.previous-grid {
+		gap: var(--space-m);
 	}
 
-	.question {
-		font-size: var(--step-0);
-		font-weight: 900;
-		margin: 0 0 var(--space-s) 0;
-		color: var(--color-text);
+	.previous-card {
+		padding: var(--space-m);
+		border-radius: var(--radius-m);
+		border: var(--border-thickness) dashed var(--color-background-secondary-2);
+	}
+
+	.previous-card h3 {
+		margin: 0 0 var(--space-2xs);
+		font-size: var(--step-1);
+	}
+
+	.previous-card a {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2xs);
+		color: var(--color-link);
 	}
 
 	.social-icon {
-		width: 1rem;
-		height: 1rem;
+		width: 1.2rem;
+		height: 1.2rem;
 		filter: var(--icon-filter);
-		display: inline;
-		vertical-align: middle;
-		margin-right: var(--space-2xs);
 	}
-
 </style>

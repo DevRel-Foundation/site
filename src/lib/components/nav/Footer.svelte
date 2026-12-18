@@ -14,7 +14,7 @@
       <h2>About</h2>
       <a href="/about/mission">About DevRel Foundation</a>
       <a href="/about/governance">Governance</a>
-      <a href="/about/working-groups">Working groups</a>
+      <a href="/about/working-groups">How we work</a>
       <a href="https://github.com/DevRel-Foundation/governance/blob/main/Technical_Charter.adoc" target="_blank" rel="noopener noreferrer">Charter ↗</a>
     </div>
     
@@ -22,6 +22,7 @@
       <h2>Resources</h2>
       <a href="/learn/resources">Research &amp; resources</a>
       <a href="/blog">Blog</a>
+      <a href="/community/touchpoints">Community Touchpoints</a>
       <a href="/projects">Projects</a>
       <a href="/brand">Brand guide</a>
     </div>
@@ -59,7 +60,7 @@
   <div class="layout-section legal-notice">
     <hr />
     <p>
-      Copyright © 2025 The Linux Foundation® .
+      Copyright © {new Date().getFullYear()} The Linux Foundation® .
       
       <br />
 
