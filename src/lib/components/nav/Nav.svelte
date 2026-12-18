@@ -58,8 +58,7 @@
           description: 'Where the community meets on site.',
           items: [
             { title: 'DevRel track at Open Source Summit 2027', href: '/events#devrel-track' },
-            { title: 'Organize a gathering', href: '/events#gatherings' },
-            { title: 'All meetings and events', href: '/events', variant: 'brief' }
+            { title: 'Organize a gathering', href: '/events#gatherings' }
           ]
         }
       ]
