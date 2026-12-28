@@ -52,7 +52,14 @@ export const TOUCHPOINT_SPEAKERS: TouchpointSpeaker[] = [
 		image: 'https://avatars.githubusercontent.com/mplacona?s=192',
 		topic: 'Write it down once: giving DevRel agents the context they keep asking for',
 		date: '2027-01-13'
+	},
+	{
+		name: 'Simran Kumari',
+		company: 'OpenObserve',
+		image: 'https://avatars.githubusercontent.com/simranquirky?s=192',
+		topic: 'The Boring 80% of Blogging: How a Small Team Automated Everything',
+		date: '2027-01-20'
 	}
 ];
 
-export const OPEN_SLOT_LABEL = 'January 2027';
+export const OPEN_SLOT_LABEL = 'March 2027';
